@@ -1,0 +1,35 @@
+name: Nextcloud acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      editor:
+        type: choice
+        options: [all, onlyoffice, eurooffice, collabora]
+        default: all
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        editor: ${{ fromJSON(inputs.editor == 'all' && '["onlyoffice","eurooffice","collabora"]' || format('["{0}"]', inputs.editor)) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: bash integration/live.sh ${{ matrix.editor }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-${{ matrix.editor }}
+          path: |
+            reports/**/*.json
+            reports/**/*.html
+            reports/versions.txt
+          retention-days: 7
