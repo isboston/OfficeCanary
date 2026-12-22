@@ -65,3 +65,7 @@ else
   occ "$connector:documentserver" --check
 fi
 node src/cli.js check
+if [[ $OC_EDITOR == collabora ]]; then
+  node src/cli.js check
+fi
+node integration/assert-dav.js

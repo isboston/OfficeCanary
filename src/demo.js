@@ -34,7 +34,7 @@ export async function fixture(editor, fault) {
     if (path.startsWith('/index.php/apps/files/')) return reply(`<div data-cy-files-list-row-name="${name}">
       <a class="files-list__row-name-link" href="/viewer">${name}</a></div>`)
     if (path === '/viewer') return reply('<iframe src="/editor" width="700" height="500"></iframe>')
-    if (path === '/editor') return reply(`<main id="document-container"><div contenteditable id="${editor==='collabora'?'map':'editor_sdk'}">OfficeCanary<canvas width="40" height="20"></canvas></div></main>
+    if (path === '/editor') return reply(`<main id="document-container"><div contenteditable id="${editor==='collabora'?'map':'editor_sdk'}">OfficeCanary<canvas width="40" height="20"></canvas></div></main><span id="StateWordCount">1 word</span>
       <script>document.onkeydown = e => {
         if (e.ctrlKey && e.key==='s') {
           e.preventDefault()
@@ -58,4 +58,3 @@ export async function fixture(editor, fault) {
     close:()=>{server.close();server.closeAllConnections()}
   }
 }
-

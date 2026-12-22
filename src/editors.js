@@ -6,7 +6,7 @@ const sdk = { surface: '#editor_sdk canvas', focus: '#editor_sdk' }
 export const profiles = {
   onlyoffice: sdk,
   eurooffice: sdk,
-  collabora: { surface: '#document-container canvas', focus: '#document-container canvas' }
+  collabora: { surface: '#document-container canvas', focus: '#document-container' }
 }
 
 export async function findEditor(context, editor) {
@@ -19,7 +19,7 @@ export async function findEditor(context, editor) {
         const focus = frame.locator(profile.focus + ':visible').first()
         if (!await focus.isVisible().catch(() => false)) continue
         if (await frame.locator('#loading-mask:visible, #loading-mask-v2:visible').count()) continue
-        return { page, frame, focus }
+        return { page, frame, focus, editor }
       }
     }
     await sleep(250)
@@ -30,7 +30,15 @@ export async function findEditor(context, editor) {
 export async function writeMarker(session, marker) {
   const {page, focus} = session
   await page.bringToFront()
-  await focus.click()
+  if (session.editor === 'collabora') {
+    // Writer routes mouse events through an overlay above the drawing canvas.
+    // The status bar is populated only after the document has been laid out.
+    await session.frame.locator('#StateWordCount').filter({hasText: /[1-9]/}).first()
+      .waitFor({state:'attached', timeout:45000})
+    await focus.click({timeout:10000})
+  } else {
+    await focus.click()
+  }
   await page.keyboard.press('Control+End')
   await page.keyboard.type(' ' + marker, {delay: 25})
   await page.keyboard.press('Control+s')
@@ -38,4 +46,3 @@ export async function writeMarker(session, marker) {
   await sleep(2000)
   await page.close()
 }
-
