@@ -35,7 +35,23 @@ export async function writeMarker(session, marker) {
     // The status bar is populated only after the document has been laid out.
     await session.frame.locator('#StateWordCount').filter({hasText: /[1-9]/}).first()
       .waitFor({state:'attached', timeout:45000})
-    await focus.click({timeout:10000})
+    // The target of a real click may be a sibling event layer over the canvas.
+    // Use the viewport coordinates, letting Chromium deliver pointer events.
+    const box = await focus.boundingBox()
+    if (!box) throw new CheckError('Writer document area is not visible')
+    const x = box.x + box.width / 2, y = box.y + box.height / 2
+    await page.mouse.click(x, y)
+    if (process.env.GITHUB_ACTIONS && process.env.OC_TARGET === 'acceptance') {
+      for (const frame of page.frames()) {
+        const state = await frame.evaluate(() => {
+          const atCenter = document.elementFromPoint(innerWidth/2, innerHeight/2)
+          const tag = el => el && [el.tagName, el.id, el.className?.toString().slice(0,80)]
+          return { top:tag(atCenter), active:tag(document.activeElement),
+            dialogs:[...document.querySelectorAll('[role=dialog], dialog[open]')].filter(e=>e.offsetWidth).map(tag) }
+        }).catch(()=>null)
+        if (state) console.log('Acceptance UI', JSON.stringify(state))
+      }
+    }
   } else {
     await focus.click()
   }

@@ -33,7 +33,7 @@ connector=$OC_EDITOR
 if [[ $OC_EDITOR == collabora ]]; then
   connector=richdocuments
   docker run -d --name office --network canary -p 127.0.0.1:9980:9980 --cap-add MKNOD \
-    -e aliasgroup1=http://cloud:80 -e 'extra_params=--o:ssl.enable=false --o:ssl.termination=false --o:server_name=127.0.0.1:9980' "$image"
+    -e aliasgroup1=http://cloud:80 -e 'extra_params=--o:welcome.enable=false --o:ssl.enable=false --o:ssl.termination=false --o:server_name=127.0.0.1:9980' "$image"
 else
   docker run -d --name office --network canary -p 127.0.0.1:8081:80 \
     -e JWT_SECRET="$secret" -e ALLOW_PRIVATE_IP_ADDRESS=true "$image"
