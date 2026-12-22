@@ -1,0 +1,33 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { chromium } from 'playwright'
+import { run } from '../src/run.js'
+import { config } from '../src/config.js'
+
+const {OC_EDITOR:editor, OC_SIDE:side, OC_IMAGE:image, OC_CLOUD_IMAGE:cloudImage} = process.env
+const versions = await readFile('reports/versions.txt','utf8')
+const browser = await chromium.launch()
+const chromiumVersion = browser.version()
+await browser.close()
+const app = editor === 'collabora' ? 'richdocuments' : editor
+const meta = {
+  image, cloudImage, editor, side,
+  version:versions.match(/(?:version |Development Edition )([0-9.]+)(?: is successfully connected|\s*$)/m)?.[1]
+    ?? image.split('@')[0].split(':').pop(),
+  nextcloud:versions.match(/versionstring: (\S+)/)[1],
+  connector:app+' '+versions.match(new RegExp('- '+app+': (\\S+)'))[1],
+  browser:chromiumVersion, node:process.version, runId:process.env.GITHUB_RUN_ID,
+  commit:process.env.GITHUB_SHA, runner:process.env.RUNNER_OS+' '+process.env.RUNNER_ARCH,
+  playwright:execFileSync('npx',['playwright','--version'],{encoding:'utf8'}).trim()
+}
+const samples = []
+for (let round=0; round<=3; round++) {
+  for (const format of ['docx','xlsx','pptx']) {
+    const cfg = config({...process.env,OC_FORMAT:format,OC_SAVE_SECONDS:'40'})
+    const result = await run(cfg)
+    samples.push({...result,round})
+    console.log(editor, side, round, format, result.ok ? 'PASS' : result.steps.find(s=>!s.ok))
+    await writeFile('reports/'+editor+'-'+side+'.json',JSON.stringify({meta,samples},null,2))
+    if (!result.ok) process.exitCode=1
+  }
+}

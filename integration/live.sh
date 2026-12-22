@@ -13,6 +13,11 @@ case "$OC_EDITOR" in
   collabora) image=collabora/code:latest ;;
   *) exit 2 ;;
 esac
+cloudImage=nextcloud:33-apache
+if [[ -n ${OC_SIDE:-} ]]; then
+  image=$(node -p 'require("./integration/images.json")[process.env.OC_EDITOR][process.env.OC_SIDE]')
+  cloudImage=nextcloud@sha256:ad7c9d301382ed1c2f4624ee55a087959ed6617f33fc193602fa940ed8494bdd
+fi
 mkdir -p reports
 occ() { docker exec -u www-data cloud php occ "$@"; }
 app() { occ config:app:set "$connector" "$1" --value="$2" >/dev/null; }
@@ -28,7 +33,7 @@ wait_http() {
 docker network create canary
 docker run -d --name cloud --network canary -p 127.0.0.1:8080:80 \
   -e NEXTCLOUD_ADMIN_USER=admin -e NEXTCLOUD_ADMIN_PASSWORD="$admin" \
-  -e SQLITE_DATABASE=cloud -e NEXTCLOUD_TRUSTED_DOMAINS="cloud 127.0.0.1:8080" nextcloud:33-apache
+  -e SQLITE_DATABASE=cloud -e NEXTCLOUD_TRUSTED_DOMAINS="cloud 127.0.0.1:8080" "$cloudImage"
 connector=$OC_EDITOR
 if [[ $OC_EDITOR == collabora ]]; then
   connector=richdocuments
@@ -47,14 +52,14 @@ occ app:install "$connector"
 {
   occ status
   occ app:list | grep -F -- "- $connector:"
-  docker image inspect nextcloud:33-apache "$image" --format '{{json .RepoDigests}}'
+  docker image inspect "$cloudImage" "$image" --format '{{json .RepoDigests}}'
   node --version
   npx playwright --version
 } | tee reports/versions.txt
 export OC_RELEASE=$(docker inspect office --format '{{.Image}}' | cut -c8-19)
 if [[ $OC_EDITOR == collabora ]]; then
   wait_http http://127.0.0.1:9980/hosting/discovery wopi-discovery
-  occ richdocuments:activate-config --wopi-url=http://office:9980 --callback-url=http://cloud
+  occ richdocuments:activate-config --wopi-url=http://office:9980 --callback-url=http://cloud | tee -a reports/versions.txt
   app public_wopi_url http://127.0.0.1:9980
 else
   wait_http http://127.0.0.1:8081/healthcheck true
@@ -62,7 +67,13 @@ else
   app DocumentServerInternalUrl http://office/
   app StorageUrl http://cloud/
   app jwt_secret "$secret"
-  occ "$connector:documentserver" --check
+  occ "$connector:documentserver" --check | tee -a reports/versions.txt
+fi
+if [[ -n ${OC_SIDE:-} ]]; then
+  export OC_IMAGE="$image" OC_CLOUD_IMAGE="$cloudImage"
+  node integration/sample.js
+  node integration/assert-dav.js
+  exit 0
 fi
 export READER_PASSWORD=$(openssl rand -hex 18)
 echo "::add-mask::$READER_PASSWORD"
