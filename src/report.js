@@ -35,7 +35,7 @@ i{height:6px;background:#329b8e;border-radius:4px;display:block}section{flex:1}s
 <header><strong>OfficeCanary</strong><small>${esc(at)}</small></header>
 <p>${mode === 'demo' ? '<em>SIMULATED · No real office server tested</em>' : 'LIVE · Nextcloud'}</p>
 <main><small>${[target,editor,release].map(esc).join(' / ')}</small>
-<h1>${ok ? '<b>DOCX save verified</b>' : '<em>Check failed</em>'}</h1>
+<h1>${ok ? '<b>' + esc((report.format || 'docx').toUpperCase()) + ' save verified</b>' : '<em>Check failed</em>'}</h1>
 ${steps.map(s=>`<article><span>${esc(s.id)}</span><section><i style="width:${100*s.ms/peak}%"></i></section>
 ${s.ms} ms ${s.ok ? '<b>PASS</b>' : '<em>FAIL</em>'}</article>${s.error ? '<p>'+esc(s.error)+'</p>' : ''}`).join('')}
 ${report.leftover ? '<p>Inspect manually: '+esc(report.leftover)+'</p>' : ''}</main>
@@ -45,19 +45,20 @@ ${report.leftover ? '<p>Inspect manually: '+esc(report.leftover)+'</p>' : ''}</m
 export async function save(report, root = 'reports') {
   const dir = root + '/' + report.target + '/' + report.editor + '/' + report.mode
   await mkdir(dir, { recursive:true })
-  const base = dir + '/' + report.at.replaceAll(':','-')
+  const format = report.format || 'docx'
+  const base = dir + '/' + format + '-' + report.at.replaceAll(':','-')
   const json = JSON.stringify(report, null, 2)
   await writeFile(base + '.json', json)
   await writeFile(base + '.html', html(report))
   if (report.mode === 'live') {
-    const labels = `target="${report.target}",editor="${report.editor}"`
+    const labels = `target="${report.target}",editor="${report.editor}",format="${format}"`
     const metrics = [
       `officecanary_success{${labels}} ${Number(report.ok)}`,
       `officecanary_last_run_timestamp_seconds{${labels}} ${Math.floor(Date.parse(report.at)/1000)}`,
       ...report.steps.map(s=>`officecanary_step_duration_seconds{${labels},step="${s.id}"} ${s.ms/1000}`)
     ]
     await writeFile(base+'.tmp', metrics.join('\n')+'\n')
-    await rename(base+'.tmp', dir+'/officecanary.prom')
+    await rename(base+'.tmp', dir+(format === 'docx' ? '/officecanary.prom' : '/officecanary-'+format+'.prom'))
   }
   return base
 }

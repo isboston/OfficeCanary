@@ -1,5 +1,5 @@
 import { CheckError } from './config.js'
-import { mime } from './docx.js'
+import { formats } from './formats.js'
 
 // The scenario owns one unpredictable filename. Never delete by wildcard.
 export function storage(cfg, name) {
@@ -24,7 +24,7 @@ export function storage(cfg, name) {
   return {
     get created() { return created },
     async upload(bytes) {
-      const response = await request('PUT', { 'If-None-Match': '*', 'Content-Type': mime }, bytes)
+      const response = await request('PUT', { 'If-None-Match': '*', 'Content-Type': formats[cfg.format].mime }, bytes)
       if (response.status !== 201) throw new CheckError('Expected a new DAV resource (201)')
       created = true
       id = (await inspect()).fileId

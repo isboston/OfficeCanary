@@ -18,7 +18,7 @@ async function list(password) {
 const files = await list(cfg.davPassword)
 assert.equal(files.status, 207, 'Cannot list the test account')
 const contents = await files.text()
-assert.ok(!/officecanary-[a-f0-9]{32}\.docx/i.test(contents), 'Probe left a DOCX in storage')
+assert.ok(!/officecanary-[a-f0-9]{32}\.(docx|xlsx|pptx)/i.test(contents), 'Probe left a test file in storage')
 console.log('PASS independent DAV cleanup check')
 const rejected = await list(randomUUID())
 assert.equal(rejected.status, 401, 'DAV did not reject incorrect credentials with 401')

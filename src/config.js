@@ -14,9 +14,11 @@ export function config(env) {
     fail('OC_EDITOR must be onlyoffice, eurooffice or collabora')
   if (![OC_TARGET,OC_RELEASE].every(x => /^[a-zA-Z0-9._-]{1,64}$/.test(x)))
     fail('Use short public labels for OC_TARGET and OC_RELEASE')
+  const format = env.OC_FORMAT || 'docx'
+  if (!['docx','xlsx','pptx'].includes(format)) fail('OC_FORMAT must be docx, xlsx or pptx')
   const seconds = Number(OC_SAVE_SECONDS)
   if (!Number.isInteger(seconds) || seconds < 1 || seconds > 600) fail('OC_SAVE_SECONDS must be 1..600')
-  return { url: url.href.replace(/\/$/, ''), user: OC_USER, password: OC_PASSWORD,
+  return { format, url: url.href.replace(/\/$/, ''), user: OC_USER, password: OC_PASSWORD,
     davPassword: env.OC_DAV_PASSWORD || OC_PASSWORD, editor: OC_EDITOR, target: OC_TARGET,
     release: OC_RELEASE, saveMs: seconds * 1000, channel: OC_CHANNEL || undefined }
 }

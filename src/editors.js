@@ -27,13 +27,13 @@ export async function findEditor(context, editor) {
   throw new CheckError('Editor surface unavailable. Check viewer association, frames and editor profile')
 }
 
-export async function writeMarker(session, marker) {
+export async function writeMarker(session, marker, format = 'docx') {
   const {page, focus} = session
   await page.bringToFront()
   if (session.editor === 'collabora') {
     // Writer routes mouse events through an overlay above the drawing canvas.
     // The status bar is populated only after the document has been laid out.
-    await session.frame.locator('#StateWordCount').filter({hasText: /[1-9]/}).first()
+    if (format === 'docx') await session.frame.locator('#StateWordCount').filter({hasText: /[1-9]/}).first()
       .waitFor({state:'attached', timeout:45000})
     // CODE can present onboarding in a child frame after Writer has rendered.
     const welcome = session.frame.locator('iframe.iframe-welcome-modal').first()
@@ -54,8 +54,22 @@ export async function writeMarker(session, marker) {
   } else {
     await focus.click()
   }
-  await page.keyboard.press('Control+End')
-  await page.keyboard.type(' ' + marker, {delay: 25})
+  const key = k => page.keyboard.press(k)
+  if (format === 'xlsx') {
+    await key('Control+Home')
+    await key('ArrowRight')
+    await page.keyboard.type(marker, {delay:25})
+    await key('Enter')
+  } else if (format === 'pptx') {
+    await key('Escape')
+    await key('Escape')
+    await key('Tab')
+    await page.keyboard.type(marker, {delay:25})
+    await key('Escape')
+  } else {
+    await key('Control+End')
+    await page.keyboard.type(' ' + marker, {delay:25})
+  }
   await page.keyboard.press('Control+s')
   // Let the editor flush buffered keystrokes. The DAV read is the actual assertion.
   await sleep(2000)

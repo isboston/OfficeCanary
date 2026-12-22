@@ -64,8 +64,10 @@ else
   app jwt_secret "$secret"
   occ "$connector:documentserver" --check
 fi
-node src/cli.js check
-if [[ $OC_EDITOR == collabora ]]; then
-  node src/cli.js check
-fi
+failed=0
+for format in pptx xlsx docx; do
+  echo "Testing $format"
+  OC_SAVE_SECONDS=30 OC_FORMAT=$format node src/cli.js check || failed=1
+done
 node integration/assert-dav.js
+exit "$failed"
