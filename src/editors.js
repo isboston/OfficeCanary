@@ -38,10 +38,16 @@ export async function writeMarker(session, marker) {
     // CODE can present onboarding in a child frame after Writer has rendered.
     const welcome = session.frame.locator('iframe.iframe-welcome-modal').first()
     if (await welcome.waitFor({state:'visible',timeout:2500}).then(()=>true,()=>false)) {
-      await welcome.contentFrame().locator('#welcome-close').click({timeout:10000})
+      const close = welcome.contentFrame().locator('#welcome-close')
+      await close.evaluate(button => button.click(), undefined, {timeout:10000})
+        .catch(() => { throw new CheckError('Writer onboarding close button unavailable') })
       await welcome.waitFor({state:'hidden',timeout:10000})
+        .catch(() => { throw new CheckError('Writer onboarding stayed open') })
     }
-    await focus.click({timeout:10000})
+    const box = await focus.boundingBox()
+    if (!box) throw new CheckError('Writer viewport unavailable')
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await page.keyboard.press('Escape')
   } else {
     await focus.click()
   }
