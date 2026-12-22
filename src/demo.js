@@ -35,12 +35,14 @@ export async function fixture(editor, fault) {
       <a class="files-list__row-name-link" href="/viewer">${name}</a></div>`)
     if (path === '/viewer') return reply('<iframe src="/editor" width="700" height="500"></iframe>')
     if (path === '/editor') return reply(`<main id="document-container"><div contenteditable id="${editor==='collabora'?'map':'editor_sdk'}">OfficeCanary<canvas width="40" height="20"></canvas></div></main><span id="StateWordCount">1 word</span>
+            ${editor==='collabora' ? '<iframe class="iframe-welcome-modal" style="position:fixed;inset:0;width:100%;height:100%" src="/welcome"></iframe>' : ''}
       <script>document.onkeydown = e => {
         if (e.ctrlKey && e.key==='s') {
           e.preventDefault()
           fetch('/flush',{method:'POST',body:document.querySelector('div').textContent})
         }
       }</script>`)
+    if (path === '/welcome') return reply('<button id="welcome-close" onclick="frameElement.remove()">Close</button>')
     if (path === '/flush') {
       let text = ''
       for await (const chunk of req) text += chunk
