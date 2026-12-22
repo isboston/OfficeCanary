@@ -32,7 +32,7 @@ function reason(error) {
   return 'Operation failed. Check connectivity, browser installation and UI compatibility'
 }
 
-export async function run(cfg, mode = 'live') {
+export async function run(cfg, mode = 'live', onOpened) {
   const nonce = randomUUID().replaceAll('-', '')
   const name = 'officecanary-' + nonce + '.' + cfg.format
   const file = storage(cfg, name)
@@ -64,6 +64,7 @@ export async function run(cfg, mode = 'live') {
       await openFile(page, cfg, name)
       return findEditor(context, cfg.editor)
     })
+    if (onOpened) await onOpened(session)
     await step('edit_close', () => writeMarker(session, nonce, cfg.format))
     await step('verify', () => verify(ms => file.read(ms), nonce, cfg.saveMs, cfg.format))
     result.ok = true

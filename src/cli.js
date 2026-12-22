@@ -32,7 +32,7 @@ async function main([command, a, b]) {
     if (command === 'validate') { console.log('Configuration valid. No connection attempted.'); return 0 }
     const report = await run(cfg,isDemo?'demo':'live')
     const path = await save(report)
-    console.log(report.mode, report.target, report.editor, report.ok ? 'PASS' : 'FAIL')
+    console.log(report.mode, report.target, report.editor, report.format, report.ok ? 'PASS' : 'FAIL')
     for (const s of report.steps) console.log(s.ok?'PASS':'FAIL', s.id, s.ms+' ms', s.error || '')
     if (report.leftover) console.error('Inspect manually:',report.leftover)
     console.log(path+'.html',path+'.json')

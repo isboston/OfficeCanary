@@ -64,10 +64,14 @@ else
   app jwt_secret "$secret"
   occ "$connector:documentserver" --check
 fi
+export READER_PASSWORD=$(openssl rand -hex 18)
+echo "::add-mask::$READER_PASSWORD"
+docker exec -u www-data -e OC_PASS="$READER_PASSWORD" cloud php occ user:add --password-from-env reader
 failed=0
 for format in pptx xlsx docx; do
   echo "Testing $format"
   OC_SAVE_SECONDS=30 OC_FORMAT=$format node src/cli.js check || failed=1
 done
+node integration/recovery.js || failed=1
 node integration/assert-dav.js
 exit "$failed"
