@@ -4,7 +4,7 @@
 
 A one-shot DOCX save probe for administrators. A browser types a unique marker, closes the editor, then an independent WebDAV client downloads the file and reads its Word XML. A green connection check alone cannot pass this test.
 
-[Инструкция на русском](docs/admin.ru.md) · [Architecture and roadmap](docs/architecture.md)
+[Инструкция на русском](docs/admin.ru.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Live acceptance](docs/acceptance.md)
 
 ## Status
 

@@ -17,10 +17,8 @@ The filename uses a per-run UUID. PUT requires a new resource. Cleanup checks th
 
 The runner records no raw server text. Keep the configuration object out of reports. Demo and live reports must never be mixed. Durations use a monotonic clock. Version labels are assertions by the operator.
 
-## Next milestones
+## Integration milestones
 
-1. **Live acceptance** on staging for each connector. Record exact versions. Verify a normal run, rejected credentials, read-only access, delayed final storage and cleanup. Inspect the saved XML separately during development. Pin validated selectors and add fixtures per connector.
-2. **Upgrade checks**. The initial comparison is pass/fail plus step deltas. Collect build metadata and repeated cold/warm samples before introducing performance thresholds.
-3. **OfficeArena Live**. Start two independent contexts with two distinct accounts sharing one test file. Schedule deterministic edits in disjoint regions, record when the other user sees each marker and check every marker after both leave. Separate conflicting edits from loss of acknowledged disjoint changes. Compare like-for-like browser versions, resources, network conditions and scenarios. Publish only sanitized results from controlled runs.
+See the [roadmap](../ROADMAP.md) and [live acceptance guide](acceptance.md). The manual workflow uses the same CLI as an operator. Each matrix entry gets an isolated stack. The fixture suite stays independent of vendor images.
 
-No autonomous agents or remote AI services are required. Never use the live probe as a load generator.
+Never use a production probe as a load generator.

@@ -1,0 +1,38 @@
+# OfficeCanary roadmap
+
+The first release gate is a reproducible answer to one question. After the last user closes the editor, does Nextcloud return a DOCX containing their edit?
+
+## 0.1 · Baseline
+
+- [x] Create a synthetic DOCX, use Chromium to edit it and inspect downloaded Word XML.
+- [x] Exercise the success, lost edit and file replacement cases on a loopback fixture.
+- [x] Emit JSON, offline HTML and Prometheus textfile metrics. Compare matching runs.
+
+## 0.2 · Real integrations (current)
+
+- [x] Isolate each editor in its own disposable Nextcloud installation. Record image digests, connector version and probe result.
+- [ ] Pass a clean install twice per profile with identical image and connector versions. See [acceptance evidence](docs/acceptance.md).
+- [ ] Verify rejected credentials and read-only permissions with disposable users. Check that unrelated files remain untouched.
+- [ ] Exercise delayed storage writes and cleanup after an interrupted session. Document administrator recovery steps.
+- [ ] Publish a tested-version matrix with known limitations. Require a matching live result before claiming a combination works.
+
+## 0.3 · Upgrade checks
+
+- [ ] Capture Nextcloud, connector, editor and browser build identifiers in machine-readable reports.
+- [ ] Compare a pinned baseline with a candidate, changing one component at a time.
+- [ ] Measure cold and warm runs separately. Flag timing changes only when repeated samples exceed an operator-defined tolerance.
+- [ ] Add independent XLSX and PPTX content checks with their own scenario IDs.
+
+## 0.4 · OfficeArena Live
+
+- [ ] Share one fixture between two real accounts in separate browser contexts.
+- [ ] Verify both directions of visibility, late join and reconnect with disjoint edits.
+- [ ] Check that both markers occur exactly once after the final close and a fresh download.
+- [ ] Publish reproducible results with environment, sample size and failure evidence. Keep network delay, edit visibility and persistence separate.
+
+## Later · Operations
+
+- [ ] Ship scheduler examples, freshness alerts and report retention guidance.
+- [ ] Evaluate connectors beyond Nextcloud after the first three profiles are repeatable.
+
+Milestones are acceptance criteria, not dates. Runs on a simulator do not count toward live acceptance.
