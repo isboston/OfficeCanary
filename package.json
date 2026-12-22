@@ -1,0 +1,22 @@
+{
+  "name": "officecanary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node src/cli.js check",
+    "demo": "node src/cli.js demo",
+    "compare": "node src/cli.js compare",
+    "validate": "node src/cli.js validate"
+  },
+  "dependencies": {
+    "jszip": "3.10.2",
+    "playwright": "1.66.1",
+    "saxes": "6.0.0"
+  },
+  "description": "Nextcloud office save checks with independent WebDAV verification"
+}

@@ -1,0 +1,16 @@
+services:
+  canary:
+    build: .
+    init: true
+    user: "${OC_UID:-1000}:${OC_GID:-1000}"
+    environment:
+      HOME: /tmp
+    shm_size: 512mb
+    env_file:
+      - path: .env
+        required: false
+        format: raw
+    volumes:
+      - ./reports:/app/reports
+    restart: "no"
+

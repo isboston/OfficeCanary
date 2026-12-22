@@ -1,0 +1,78 @@
+# OfficeCanary
+
+**Can someone edit a document in Nextcloud and get the change back from storage?**
+
+A one-shot DOCX save probe for administrators. A browser types a unique marker, closes the editor, then an independent WebDAV client downloads the file and reads its Word XML. A green connection check alone cannot pass this test.
+
+[Инструкция на русском](docs/admin.ru.md) · [Architecture and roadmap](docs/architecture.md)
+
+## Status
+
+Early prototype. The browser and DAV path have been tested against a local simulator only. The three experimental profiles target ONLYOFFICE Docs, Euro-Office and Collabora Online with Nextcloud. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
+
+## Try without credentials
+
+Node 24 and npm, from the repository root:
+
+```sh
+npm ci
+npx playwright install --with-deps chromium
+npm run demo
+npm run demo -- lost
+```
+
+On Windows use `npx playwright install chromium` or select installed Edge with `$env:OC_CHANNEL="msedge"` in PowerShell. The second run intentionally exits 1. Both use an ephemeral loopback server, fake credentials and an editable HTML fixture, never your Nextcloud. Open the printed HTML paths.
+
+## Check your staging deployment
+
+1. Create a dedicated local non-admin test account, empty Files root, no real data or shared folders. Use the Nextcloud user ID. This prototype supports password login only. Do not disable MFA on existing accounts.
+2. Copy `.env.example` to `.env`, restrict file permissions and fill in the URL, account and editor. Use the Nextcloud **base** URL including any subpath. Configure the chosen connector as the default DOCX opener. The browser and DAV client must trust the site's HTTPS certificate.
+3. Run `npm run validate` for offline configuration checks, then `npm run check`. The check creates a file, edits it and attempts conditional deletion. Nextcloud may retain trash and versions. No server configuration is changed.
+4. Check the step timings, status and downloaded-content verdict in the report. A failed check indicates a failed user journey, not necessarily an editor defect.
+
+### Docker Compose
+
+Use Compose 2.30+ with raw env-file support. Prepare a writable reports folder. On Linux the following sets the container user to the owner of the folder. Use an unprivileged account.
+
+```sh
+mkdir -p reports
+export OC_UID=$(id -u) OC_GID=$(id -g)
+docker compose build
+docker compose run --rm canary demo
+docker compose run --rm canary validate
+docker compose run --rm canary check
+```
+
+Use plain unquoted values without inline comments in `.env`. Docker passes raw values, Node parses dotenv syntax, so avoid passwords with # or surrounding whitespace in that file. Use process environment variables for local secret injection. Do not commit secrets or publish container inspection output. Container localhost is not your Nextcloud host.
+
+### Upgrade comparison
+
+Set stable `OC_TARGET` and distinct `OC_RELEASE` labels. Run the same scenario before and after a change, then compare the saved JSON files:
+
+```sh
+npm run compare -- BEFORE.json AFTER.json
+```
+
+The comparison rejects different targets, scenarios, profiles and live vs demo. A failed baseline cannot establish a regression. Timings include browser startup, a flush delay and storage polling. A single timing difference is descriptive only. The tool never installs, updates or rolls back software.
+
+### Monitoring
+
+Exit codes: **0** successful check, **1** failed check or unusable baseline, **2** configuration, arguments or filesystem error. Run one job per target at a time via cron, systemd or CI. Collect the exit code as well as the last-run timestamp to detect stopped jobs.
+
+`reports/<target>/<editor>/live/` contains dated JSON and self-contained HTML reports plus an atomically replaced `officecanary.prom` for the node_exporter textfile collector. Point the collector at that exact directory. Demo runs write to a separate directory and never emit live metrics. Keep reports private and rotate old files.
+
+| Failure | First check |
+| --- | --- |
+| browser | Installed Playwright browser or Edge channel |
+| login | Local login form, account and redirect |
+| upload | DAV credentials, quota, file ID and ETag support |
+| open | Files list, default DOCX handler, frames and UI selectors |
+| edit_close | Editor focus, edit permissions, keyboard handling |
+| verify | Delayed final save, callback or WOPI storage path, downloaded file |
+| cleanup | Inspect the named file manually. A changed ID or ETag blocks removal |
+
+A network failure during PUT may leave a file even without a confirmed upload. Use a dedicated account and inspect its root periodically. No screenshots, cookies, raw exception messages or document contents are included in reports. Labels are public within reports.
+
+## Contributing
+
+Run `npm test` with the browser installed. When reporting compatibility, include Nextcloud, connector and editor versions, browser, failing stage and sanitized observations. Do not attach real documents, credentials or private logs.
