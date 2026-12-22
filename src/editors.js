@@ -40,7 +40,10 @@ export async function writeMarker(session, marker) {
     if (await welcome.waitFor({state:'visible',timeout:2500}).then(()=>true,()=>false)) {
       const close = welcome.contentFrame().locator('#welcome-close')
       await close.evaluate(button => button.click(), undefined, {timeout:10000})
-        .catch(() => { throw new CheckError('Writer onboarding close button unavailable') })
+        .catch(async () => {
+          // The handler may synchronously detach its own frame before evaluate returns.
+          if (await welcome.isVisible()) throw new CheckError('Writer onboarding close button unavailable')
+        })
       await welcome.waitFor({state:'hidden',timeout:10000})
         .catch(() => { throw new CheckError('Writer onboarding stayed open') })
     }
