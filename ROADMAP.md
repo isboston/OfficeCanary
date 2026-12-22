@@ -1,6 +1,6 @@
 # OfficeCanary roadmap
 
-The first release gate is a reproducible answer to one question. After the last user closes the editor, does Nextcloud return a DOCX containing their edit?
+The first release gate is a reproducible answer to one question. After the last user closes the editor, does Nextcloud return a DOCX, XLSX or PPTX containing their edit?
 
 ## 0.1 · Baseline
 
@@ -8,21 +8,22 @@ The first release gate is a reproducible answer to one question. After the last 
 - [x] Exercise the success, lost edit and file replacement cases on a loopback fixture.
 - [x] Emit JSON, offline HTML and Prometheus textfile metrics. Compare matching runs.
 
-## 0.2 · Real integrations (current)
+## 0.2 · Real integrations (completed 2026-12-22)
 
 - [x] Isolate each editor in its own disposable Nextcloud installation. Record image digests, connector version and probe result.
 - [x] Pass a clean install twice per profile with identical image and connector versions. See [acceptance evidence](docs/acceptance.md).
 - [x] Assert rejection of a wrong DAV password and independently check for leftover canaries.
-- [ ] Exercise a read-only share with a second account and confirm unrelated files remain untouched.
-- [ ] Exercise delayed storage writes and cleanup after an interrupted session. Document administrator recovery steps.
+- [x] Exercise a read-only share with a second account and confirm unrelated files remain untouched.
+- [x] Exercise delayed storage writes and cleanup after an interrupted session. Document administrator recovery steps.
 - [x] Publish a tested-version matrix with known limitations. Require a matching live result before claiming a combination works.
+
+- [x] Add independent XLSX and PPTX content checks with their own scenario IDs.
 
 ## 0.3 · Upgrade checks
 
 - [ ] Capture Nextcloud, connector, editor and browser build identifiers in machine-readable reports.
 - [ ] Compare a pinned baseline with a candidate, changing one component at a time.
 - [ ] Measure cold and warm runs separately. Flag timing changes only when repeated samples exceed an operator-defined tolerance.
-- [ ] Add independent XLSX and PPTX content checks with their own scenario IDs.
 
 ## 0.4 · OfficeArena Live
 

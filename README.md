@@ -2,13 +2,13 @@
 
 **Can someone edit a document in Nextcloud and get the change back from storage?**
 
-A one-shot DOCX save probe for administrators. A browser types a unique marker, closes the editor, then an independent WebDAV client downloads the file and reads its Word XML. A green connection check alone cannot pass this test.
+A one-shot DOCX, XLSX or PPTX save probe for administrators. A browser types a unique marker, closes the editor, then an independent WebDAV client downloads the file and inspects the corresponding OOXML parts. A green connection check alone cannot pass this test.
 
 [Инструкция на русском](docs/admin.ru.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Live acceptance](docs/acceptance.md)
 
 ## Status
 
-Early prototype. See [live test results](docs/acceptance.md) for the exact combinations of Nextcloud and office connectors tested in GitHub Actions. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
+Version 0.2.0. All nine editor and format combinations passed on two fresh installations each. See [live test results](docs/acceptance.md) for the exact combinations of Nextcloud and office connectors tested in GitHub Actions. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
 
 ## Try without credentials
 
@@ -23,10 +23,26 @@ npm run demo -- lost
 
 On Windows use `npx playwright install chromium` or select installed Edge with `$env:OC_CHANNEL="msedge"` in PowerShell. The second run intentionally exits 1. Both use an ephemeral loopback server, fake credentials and an editable HTML fixture, never your Nextcloud. Open the printed HTML paths.
 
+## Select a live scenario
+
+Set `OC_FORMAT` in `.env` or the shell. Each invocation runs one scenario. The loopback demo remains DOCX-only.
+
+| OC_FORMAT | Edit and independent assertion |
+| --- | --- |
+| docx (default) | Append text. Verify the original and exactly one marker in the document body. |
+| xlsx | Type into B1. Verify A1 is unchanged and B1 contains the marker on the first sheet. |
+| pptx | Edit the first shape. Verify one marker and the original label on slide 1. |
+
+```sh
+for f in docx xlsx pptx; do OC_FORMAT=$f npm run check || exit 1; done
+```
+
+Compare only like scenarios. Timings and status are labelled by format. The DOCX textfile retains its original name, while spreadsheets and presentations use `officecanary-xlsx.prom` and `officecanary-pptx.prom`. Collect all three files and filter notifications by format. Version 0.2 adds a format label to metrics, so update dashboards that expect one series per editor.
+
 ## Check your staging deployment
 
 1. Create a dedicated local non-admin test account, empty Files root, no real data or shared folders. Use the Nextcloud user ID. This prototype supports password login only. Do not disable MFA on existing accounts.
-2. Copy `.env.example` to `.env`, restrict file permissions and fill in the URL, account and editor. Use the Nextcloud **base** URL including any subpath. Configure the chosen connector as the default DOCX opener. The browser and DAV client must trust the site's HTTPS certificate.
+2. Copy `.env.example` to `.env`, restrict file permissions and fill in the URL, account and editor. Use the Nextcloud **base** URL including any subpath. Configure the chosen connector as the default handler for the selected file type. The browser and DAV client must trust the site's HTTPS certificate.
 3. Run `npm run validate` for offline configuration checks, then `npm run check`. The check creates a file, edits it and attempts conditional deletion. Nextcloud may retain trash and versions. No server configuration is changed.
 4. Check the step timings, status and downloaded-content verdict in the report. A failed check indicates a failed user journey, not necessarily an editor defect.
 
@@ -66,12 +82,16 @@ Exit codes: **0** successful check, **1** failed check or unusable baseline, **2
 | browser | Installed Playwright browser or Edge channel |
 | login | Local login form, account and redirect |
 | upload | DAV credentials, quota, file ID and ETag support |
-| open | Files list, default DOCX handler, frames and UI selectors |
+| open | Files list, default file handler, frames and UI selectors |
 | edit_close | Editor focus, edit permissions, keyboard handling |
 | verify | Delayed final save, callback or WOPI storage path, downloaded file |
 | cleanup | Inspect the named file manually. A changed ID or ETag blocks removal |
 
 A network failure during PUT may leave a file even without a confirmed upload. Use a dedicated account and inspect its root periodically. No screenshots, cookies, raw exception messages or document contents are included in reports. Labels are public within reports.
+
+## Recovery after an interrupted run
+
+Pause scheduling and wait for all active checks to exit. A closed browser still allows the process to attempt conditional cleanup. A killed process or an interrupted upload can leave a file behind. Review the reported filename in the dedicated account and confirm its owner, time and contents before removing it manually. Never delete by wildcard. Rerun the same format once and inspect the cleanup result and Files root before resuming scheduling.
 
 ## Contributing
 
