@@ -10,7 +10,7 @@ Open **Actions → Nextcloud acceptance → Run workflow**. Choose one editor fo
 
 The job creates a private Docker network, binds web ports to loopback, installs Nextcloud 33 with SQLite, creates a local non-admin account and configures one connector. HTTP and private network callbacks are specific to this disposable lab. Keep HTTPS and normal network policies on real installations.
 
-After connector setup, Chromium uses the regular CLI and the Files UI. The probe reads back the stored document through WebDAV independently of the browser. Passing requires the original text, one copy of the new marker and successful cleanup.
+After connector setup, Chromium uses the regular CLI and the Files UI. The probe reads back the stored document through WebDAV independently of the browser. Passing requires the original text, one copy of the new marker and successful cleanup. After the CLI exits successfully, the job lists the test directory independently, checks for leftover canaries and expects HTTP 401 for an incorrect DAV password. This last step tests WebDAV authentication only.
 
 ## Reading a run
 
@@ -20,3 +20,24 @@ After connector setup, Chromium uses the regular CLI and the Files UI. The probe
 4. Do not attach raw Nextcloud logs, cookies or document contents to public issues.
 
 The fixture workflow is separate. Its success checks the test harness only.
+
+## Evidence · 2026-12-22
+
+GitHub-hosted Ubuntu 24.04, Nextcloud 33.0.12 (SQLite), Node 24.22.3, Playwright 1.66.1. Each pass includes browser input, retrieval of the edited DOCX through WebDAV and conditional deletion. No claims about other versions, shared editing or production throughput.
+
+| Server | Connector | Evidence |
+| --- | --- | --- |
+| ONLYOFFICE Docs 10.0.0.169 | onlyoffice 10.2.1 | [First pass](https://github.com/isboston/OfficeCanary/actions/runs/51047835784/job/157612070334) · [Fresh installation](https://github.com/isboston/OfficeCanary/actions/runs/51048555449/job/157614528843) |
+| Euro-Office 9.3.10.37 | eurooffice 11.0.7 | [First pass](https://github.com/isboston/OfficeCanary/actions/runs/51047835784/job/157612069722) · [Fresh installation](https://github.com/isboston/OfficeCanary/actions/runs/51048555449/job/157614529183) |
+| Collabora CODE 26.04.7.1 | richdocuments 10.3.5 | [Two sessions](https://github.com/isboston/OfficeCanary/actions/runs/51050655286/job/157621646925) · [Fresh installation](https://github.com/isboston/OfficeCanary/actions/runs/51051237647/job/157623616507) |
+
+The first two matrix runs were red because the Collabora onboarding overlay intercepted browser input. The individual ONLYOFFICE and Euro-Office jobs above succeeded. The Writer profile now waits for a populated word count and dismisses the welcome iframe before editing. The Collabora job repeats the probe with a fresh browser on the same stack to cover first and subsequent sessions.
+
+### Observed image digests
+
+| Image | SHA-256 |
+| --- | --- |
+| nextcloud | `ad7c9d301382ed1c2f4624ee55a087959ed6617f33fc193602fa940ed8494bdd` |
+| onlyoffice/documentserver | `ca17889f10b11141cc6441836aebdd2835cf3e1b49681b2fd6e155c94b7850b3` |
+| ghcr.io/euro-office/documentserver | `cf72abbbd8a1b2ab0516eb5f5a486c826debe763e1b73cf287d332443d03e486` |
+| collabora/code | `4bd55e0ce1d019bd491c661136c69eac51d8e2d0b273ce3d3da33f54f2fc798d` |

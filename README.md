@@ -8,7 +8,7 @@ A one-shot DOCX save probe for administrators. A browser types a unique marker, 
 
 ## Status
 
-Early prototype. The browser and DAV path have been tested against a local simulator only. The three experimental profiles target ONLYOFFICE Docs, Euro-Office and Collabora Online with Nextcloud. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
+Early prototype. See [live test results](docs/acceptance.md) for the exact combinations of Nextcloud and office connectors tested in GitHub Actions. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
 
 ## Try without credentials
 

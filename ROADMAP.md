@@ -11,10 +11,11 @@ The first release gate is a reproducible answer to one question. After the last 
 ## 0.2 · Real integrations (current)
 
 - [x] Isolate each editor in its own disposable Nextcloud installation. Record image digests, connector version and probe result.
-- [ ] Pass a clean install twice per profile with identical image and connector versions. See [acceptance evidence](docs/acceptance.md).
-- [ ] Verify rejected credentials and read-only permissions with disposable users. Check that unrelated files remain untouched.
+- [x] Pass a clean install twice per profile with identical image and connector versions. See [acceptance evidence](docs/acceptance.md).
+- [x] Assert rejection of a wrong DAV password and independently check for leftover canaries.
+- [ ] Exercise a read-only share with a second account and confirm unrelated files remain untouched.
 - [ ] Exercise delayed storage writes and cleanup after an interrupted session. Document administrator recovery steps.
-- [ ] Publish a tested-version matrix with known limitations. Require a matching live result before claiming a combination works.
+- [x] Publish a tested-version matrix with known limitations. Require a matching live result before claiming a combination works.
 
 ## 0.3 · Upgrade checks
 
