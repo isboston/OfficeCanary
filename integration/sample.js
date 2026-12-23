@@ -40,7 +40,8 @@ if (focus) {
   const repeats = []
   for (let attempt=1; attempt<=6; attempt++) {
     const cfg = config({...process.env,OC_FORMAT:focus,OC_SAVE_SECONDS:'40'})
-    const result = await observe(cfg)
+    // Alternate immediate and delayed starts only in the separate series.
+    const result = await observe({...cfg,settleMs:attempt%2===0 ? 2000 : 0})
     repeats.push(result)
     console.log('Diagnostic repeat',attempt,focus,result.ok,result.diagnostics)
     await writeFile('reports/'+editor+'-'+side+'-repeats.json',JSON.stringify({meta,repeats},null,2))

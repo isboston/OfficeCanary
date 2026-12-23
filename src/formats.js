@@ -43,7 +43,7 @@ function parse(xml, ns, start, end) {
   p.write(xml).close()
 }
 
-async function cells(bytes) {
+async function cells(bytes, inspect) {
   const zip = await JSZip.loadAsync(bytes)
   const strings = []
   let value, address, kind
@@ -66,6 +66,7 @@ async function cells(bytes) {
     if (tag === 'v') value = kind === 's' ? strings[Number(text)] : text
     if (tag === 'c') values.set(address, value)
   })
+  if (inspect) inspect(values)
   return [values.get('A1'),values.get('B1')]
 }
 

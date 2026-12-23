@@ -6,6 +6,17 @@ import { storage, login, openFile } from './nextcloud.js'
 import { findEditor, writeMarker } from './editors.js'
 import { CheckError } from './config.js'
 
+// Count only numeric evidence. Do not expose text or the random marker.
+export function fragments(text, marker) {
+  let prefix=0, suffix=0
+  for (let n=marker.length;n>=4;n--) {
+    if (!prefix && text.includes(marker.slice(0,n))) prefix=n
+    if (!suffix && text.includes(marker.slice(-n))) suffix=n
+    if (prefix && suffix) break
+  }
+  return {prefix,suffix}
+}
+
 export async function verify(read, marker, timeout, format = 'docx', trace = {}, original) {
   const start = performance.now()
   const end = start + timeout
@@ -28,9 +39,14 @@ export async function verify(read, marker, timeout, format = 'docx', trace = {},
     if (original && !original.equals(bytes)) trace.changed++
     trace.outcome = 'unreadable'
     let fields
-    try { fields = await formats[format].read(bytes) }
+    try { fields = await formats[format].read(bytes, values => {
+      const b1 = values.get('B1') || ''
+      trace.cell = {length:b1.length, original:values.get('A1')==='OfficeCanary',
+        elsewhere:[...values].some(([address,v])=>address!=='B1' && v?.includes(marker))}
+    }) }
     catch { throw new CheckError('Downloaded file is not a readable ' + format.toUpperCase()) }
     const text = fields.join('\n')
+    trace.fragment = fragments(format==='xlsx' ? fields[1] || '' : text, marker)
     trace.outcome = 'marker_absent'
     if (text.includes(marker)) {
       trace.outcome = 'content_mismatch'
@@ -89,6 +105,10 @@ export async function run(cfg, mode = 'live', onOpened) {
     })
     if (onOpened) await onOpened(session)
     const diagnostics = result.diagnostics = {input:{}, dav:{}}
+    if (cfg.settleMs) {
+      diagnostics.input.settleMs = cfg.settleMs
+      await sleep(cfg.settleMs)
+    }
     await step('edit_close', () => writeMarker(session, nonce, cfg.format, diagnostics.input))
     await step('verify', () => verify(ms => file.read(ms), nonce, cfg.saveMs, cfg.format, diagnostics.dav, original))
     result.ok = true
