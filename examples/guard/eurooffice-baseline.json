@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "image": "ghcr.io/euro-office/documentserver:v9.3.9@sha256:3ec9b42a7cae7eddea198a458a0ad1bb3aaf660a878b00ebe610030a580ae152",
+    "cloudImage": "nextcloud@sha256:ad7c9d301382ed1c2f4624ee55a087959ed6617f33fc193602fa940ed8494bdd",
+    "editor": "eurooffice",
+    "side": "baseline",
+    "version": "9.3.9.37",
+    "nextcloud": "33.0.12",
+    "connector": "eurooffice 11.0.7",
+    "browser": "161.0.8219.4",
+    "node": "v24.22.3",
+    "runId": "51067806689",
+    "commit": "9a77ff841b937600609803b649575ab7ba843f16",
+    "runner": "Linux X64",
+    "playwright": "Version 1.66.1"
+  },
+  "samples": [
+    {
+      "schema": 1,
+      "format": "docx",
+      "scenario": "nextcloud-docx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:22:59.164Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 65
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 3534
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 1142
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4895
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3631
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 6030
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 737
+        }
+      ],
+      "ok": true,
+      "round": 0
+    },
+    {
+      "schema": 1,
+      "format": "xlsx",
+      "scenario": "nextcloud-xlsx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:23:19.360Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 77
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 3123
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 918
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 5542
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3072
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5827
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 718
+        }
+      ],
+      "ok": true,
+      "round": 0
+    },
+    {
+      "schema": 1,
+      "format": "pptx",
+      "scenario": "nextcloud-pptx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:23:38.777Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 72
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2910
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 939
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4877
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3749
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5801
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 728
+        }
+      ],
+      "ok": true,
+      "round": 0
+    },
+    {
+      "schema": 1,
+      "format": "docx",
+      "scenario": "nextcloud-docx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:23:58.003Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 66
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2929
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 919
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4589
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3769
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5863
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 723
+        }
+      ],
+      "ok": true,
+      "round": 1
+    },
+    {
+      "schema": 1,
+      "format": "xlsx",
+      "scenario": "nextcloud-xlsx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:24:17.013Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 71
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2864
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 1020
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 5545
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3071
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5840
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 719
+        }
+      ],
+      "ok": true,
+      "round": 1
+    },
+    {
+      "schema": 1,
+      "format": "pptx",
+      "scenario": "nextcloud-pptx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:24:36.293Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 72
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2872
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 915
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4784
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3745
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5795
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 750
+        }
+      ],
+      "ok": true,
+      "round": 1
+    },
+    {
+      "schema": 1,
+      "format": "docx",
+      "scenario": "nextcloud-docx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:24:55.393Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 67
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2838
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 913
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4678
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3656
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5898
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 724
+        }
+      ],
+      "ok": true,
+      "round": 2
+    },
+    {
+      "schema": 1,
+      "format": "xlsx",
+      "scenario": "nextcloud-xlsx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:25:14.316Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 71
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2940
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 902
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 5658
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3061
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5833
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 723
+        }
+      ],
+      "ok": true,
+      "round": 2
+    },
+    {
+      "schema": 1,
+      "format": "pptx",
+      "scenario": "nextcloud-pptx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:25:33.660Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 80
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2862
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 925
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4568
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3931
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5781
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 719
+        }
+      ],
+      "ok": true,
+      "round": 2
+    },
+    {
+      "schema": 1,
+      "format": "docx",
+      "scenario": "nextcloud-docx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:25:52.666Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 62
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2887
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 916
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4731
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3636
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5893
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 724
+        }
+      ],
+      "ok": true,
+      "round": 3
+    },
+    {
+      "schema": 1,
+      "format": "xlsx",
+      "scenario": "nextcloud-xlsx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:26:11.676Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 66
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2855
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 906
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 5542
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3095
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5833
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 723
+        }
+      ],
+      "ok": true,
+      "round": 3
+    },
+    {
+      "schema": 1,
+      "format": "pptx",
+      "scenario": "nextcloud-pptx-save-v1",
+      "mode": "live",
+      "target": "acceptance",
+      "release": "d92b96f795ff",
+      "editor": "eurooffice",
+      "at": "2026-12-22T13:26:30.850Z",
+      "steps": [
+        {
+          "id": "browser",
+          "ok": true,
+          "ms": 64
+        },
+        {
+          "id": "login",
+          "ok": true,
+          "ms": 2948
+        },
+        {
+          "id": "upload",
+          "ok": true,
+          "ms": 867
+        },
+        {
+          "id": "open",
+          "ok": true,
+          "ms": 4804
+        },
+        {
+          "id": "edit_close",
+          "ok": true,
+          "ms": 3717
+        },
+        {
+          "id": "verify",
+          "ok": true,
+          "ms": 5779
+        },
+        {
+          "id": "cleanup",
+          "ok": true,
+          "ms": 720
+        }
+      ],
+      "ok": true,
+      "round": 3
+    }
+  ]
+}

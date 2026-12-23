@@ -6,9 +6,30 @@ A one-shot DOCX, XLSX or PPTX save probe for administrators. A browser types a u
 
 [Инструкция на русском](docs/admin.ru.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Live acceptance](docs/acceptance.md)
 
-## Status
+## Upgrade Guard · 0.3.0
 
-Version 0.2.0. All nine editor and format combinations passed on two fresh installations each. See [live test results](docs/acceptance.md) for the exact combinations of Nextcloud and office connectors tested in GitHub Actions. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
+**Will users still be able to save after the update?** Compare two builds per editor across DOCX, XLSX and PPTX. Open the offline report in English or Russian, filter to issues and expand any row for individual measurements.
+
+![Upgrade Guard showing a failed XLSX verification on a real test stack](docs/upgrade.png)
+
+### Replay the example in under a minute
+
+With Node 24 and npm, run these commands from the repository root.
+
+```sh
+npm ci
+npm run guard -- examples/guard
+```
+
+Open the generated report at `reports/upgrade/index.html`. **Exit 1 is expected for this example.** In [this run](https://github.com/isboston/OfficeCanary/actions/runs/51067806689), 70 of 72 saves were verified. Two Collabora CODE XLSX checks could not confirm the marker within 40 seconds. This alone cannot identify the cause.
+
+### Running your own comparison
+
+Fork the repository, select your builds in [images.json](integration/images.json) and run **Actions → Upgrade Guard → Run workflow**. Six disposable stacks use Actions minutes. Download **upgrade-report** even if the comparison is red. See [the operator guide](docs/upgrade.md) for thresholds, limitations and troubleshooting.
+
+## Previous acceptance
+
+In 0.2.0 all nine editor and format combinations passed on two fresh installations each. See [live test results](docs/acceptance.md) for the exact combinations of Nextcloud and office connectors tested in GitHub Actions. No production compatibility or performance claims. ONLYOFFICE and Euro-Office use the same SDK interaction profile. The configured editor and release are labels supplied by the operator, not detected versions.
 
 ## Try without credentials
 
@@ -96,3 +117,7 @@ Pause scheduling and wait for all active checks to exit. A closed browser still 
 ## Contributing
 
 Run `npm test` with the browser installed. When reporting compatibility, include Nextcloud, connector and editor versions, browser, failing stage and sanitized observations. Do not attach real documents, credentials or private logs.
+
+## License
+
+[MIT](LICENSE) · Vladimir Ischenko

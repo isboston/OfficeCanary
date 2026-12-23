@@ -19,11 +19,12 @@ The first release gate is a reproducible answer to one question. After the last 
 
 - [x] Add independent XLSX and PPTX content checks with their own scenario IDs.
 
-## 0.3 · Upgrade checks
+## 0.3 · [Upgrade Guard](docs/upgrade.md)
 
-- [ ] Capture Nextcloud, connector, editor and browser build identifiers in machine-readable reports.
-- [ ] Compare a pinned baseline with a candidate, changing one component at a time.
-- [ ] Measure cold and warm runs separately. Flag timing changes only when repeated samples exceed an operator-defined tolerance.
+- [x] Record build identifiers, image digests and browser versions.
+- [x] Compare two builds per editor on matching Nextcloud and connector versions.
+- [x] Separate first attempts from three repeats and apply configurable timing thresholds.
+- [x] Publish a replayable example and interactive English/Russian HTML report.
 
 ## 0.4 · OfficeArena Live
 
