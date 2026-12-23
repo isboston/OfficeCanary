@@ -24,10 +24,25 @@ const samples = []
 for (let round=0; round<=3; round++) {
   for (const format of ['docx','xlsx','pptx']) {
     const cfg = config({...process.env,OC_FORMAT:format,OC_SAVE_SECONDS:'40'})
-    const result = await run(cfg)
+    const result = await run({...cfg,observeLate:true})
     samples.push({...result,round})
     console.log(editor, side, round, format, result.ok ? 'PASS' : result.steps.find(s=>!s.ok))
     await writeFile('reports/'+editor+'-'+side+'.json',JSON.stringify({meta,samples},null,2))
+    if (!result.ok) process.exitCode=1
+  }
+}
+
+// Keep diagnostic reruns out of the paired timing comparison.
+const focus = editor === 'collabora' && side === 'candidate' ? 'xlsx'
+  : editor === 'onlyoffice' && side === 'baseline' ? 'docx' : null
+if (focus) {
+  const repeats = []
+  for (let attempt=1; attempt<=6; attempt++) {
+    const cfg = config({...process.env,OC_FORMAT:focus,OC_SAVE_SECONDS:'40'})
+    const result = await run({...cfg,observeLate:true})
+    repeats.push(result)
+    console.log('Diagnostic repeat',attempt,focus,result.ok,result.diagnostics)
+    await writeFile('reports/'+editor+'-'+side+'-repeats.json',JSON.stringify({meta,repeats},null,2))
     if (!result.ok) process.exitCode=1
   }
 }

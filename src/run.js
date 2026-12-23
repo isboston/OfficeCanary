@@ -6,23 +6,43 @@ import { storage, login, openFile } from './nextcloud.js'
 import { findEditor, writeMarker } from './editors.js'
 import { CheckError } from './config.js'
 
-export async function verify(read, marker, timeout, format = 'docx') {
-  const end = Date.now() + timeout
+export async function verify(read, marker, timeout, format = 'docx', trace = {}, original) {
+  const start = performance.now()
+  const end = start + timeout
+  Object.assign(trace,{attempts:0, downloads:0, changed:0, maxReadMs:0})
   do {
-    const bytes = await read(Math.max(1, Math.min(15000, end - Date.now())))
+    const now = performance.now()
+    const budget = Math.max(1,Math.min(15000,Math.ceil(end-now)))
+    trace.attempts++
+    let bytes
+    try { bytes = await read(budget) }
+    catch (error) {
+      trace.outcome = error.name === 'TimeoutError'
+        ? (budget < 15000 ? 'deadline_during_get' : 'get_timeout') : 'get_error'
+      trace.lastBudgetMs = budget
+      throw error
+    } finally {
+      trace.maxReadMs = Math.max(trace.maxReadMs,Math.round(performance.now()-now))
+    }
+    trace.downloads++
+    if (original && !original.equals(bytes)) trace.changed++
+    trace.outcome = 'unreadable'
     let fields
     try { fields = await formats[format].read(bytes) }
     catch { throw new CheckError('Downloaded file is not a readable ' + format.toUpperCase()) }
     const text = fields.join('\n')
+    trace.outcome = 'marker_absent'
     if (text.includes(marker)) {
+      trace.outcome = 'content_mismatch'
       if (format === 'xlsx' && (fields[0] !== 'OfficeCanary' || fields[1] !== marker))
         throw new CheckError('Expected original text in A1 and marker in B1')
       if (!text.includes('OfficeCanary') || text.split(marker).length !== 2)
         throw new CheckError('Unexpected content: missing original text or duplicate marker')
+      trace.outcome = 'verified'
       return
     }
-    await sleep(Math.min(1000, Math.max(0, end - Date.now())))
-  } while (Date.now() < end)
+    await sleep(Math.min(1000, Math.max(0, Math.ceil(end - performance.now()))))
+  } while (performance.now() < end)
   throw new CheckError('Marker absent in downloaded file before deadline. Check editor input, save callback and storage')
 }
 
@@ -47,30 +67,40 @@ export async function run(cfg, mode = 'live', onOpened) {
       row.ok = true
       return value
     } catch (error) {
-      row.error = reason(error)
+      row.error = id === 'verify' && error.name === 'TimeoutError'
+        ? (result.diagnostics.dav.outcome === 'deadline_during_get'
+            ? 'Verification deadline reached during WebDAV GET' : 'WebDAV GET timed out')
+        : reason(error)
       throw error
     } finally { row.ms = Math.round(performance.now() - start) }
   }
 
-  let browser
+  let browser, original
   try {
     browser = await step('browser', () => chromium.launch({channel: cfg.channel}))
     const context = await browser.newContext({acceptDownloads:false})
     context.setDefaultTimeout(30000)
     const page = await context.newPage()
     await step('login', () => login(page, cfg))
-    await step('upload', async () => file.upload(await formats[cfg.format].create()))
+    await step('upload', async () => file.upload(original = await formats[cfg.format].create()))
     const session = await step('open', async () => {
       await openFile(page, cfg, name)
       return findEditor(context, cfg.editor)
     })
     if (onOpened) await onOpened(session)
-    await step('edit_close', () => writeMarker(session, nonce, cfg.format))
-    await step('verify', () => verify(ms => file.read(ms), nonce, cfg.saveMs, cfg.format))
+    const diagnostics = result.diagnostics = {input:{}, dav:{}}
+    await step('edit_close', () => writeMarker(session, nonce, cfg.format, diagnostics.input))
+    await step('verify', () => verify(ms => file.read(ms), nonce, cfg.saveMs, cfg.format, diagnostics.dav, original))
     result.ok = true
   } catch (error) {
     if (!result.steps.some(s => !s.ok)) result.steps.push({id:'session',ok:false,ms:0,error:reason(error)})
   } finally {
+    // Separate observation after a failed deadline. Never turn a failure into a pass.
+    const diag = result.diagnostics
+    if (cfg.observeLate && ['deadline_during_get','marker_absent','get_timeout'].includes(diag?.dav.outcome)) {
+      diag.followUp = {}
+      await verify(ms => file.read(ms), nonce, 15000, cfg.format, diag.followUp, original).catch(() => {})
+    }
     if (browser) await browser.close().catch(() => {})
     if (file.created) {
       try { await step('cleanup', () => file.cleanup()) }

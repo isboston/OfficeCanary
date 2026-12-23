@@ -27,7 +27,7 @@ export async function findEditor(context, editor) {
   throw new CheckError('Editor surface unavailable. Check viewer association, frames and editor profile')
 }
 
-export async function writeMarker(session, marker, format = 'docx') {
+export async function writeMarker(session, marker, format = 'docx', evidence = {}) {
   const {page, focus} = session
   await page.bringToFront()
   if (session.editor === 'collabora') {
@@ -54,6 +54,22 @@ export async function writeMarker(session, marker, format = 'docx') {
   } else {
     await focus.click()
   }
+  // Observe only trusted event counts in the editor frame. Never collect text.
+  await session.frame.evaluate(() => {
+    const counts = {printable:0, save:0}
+    const count = e => {
+      if (!e.isTrusted) return
+      if (e.ctrlKey && e.code === 'KeyS') counts.save++
+      if (!e.ctrlKey && e.key.length === 1) counts.printable++
+    }
+    window.addEventListener('keydown', count, true)
+    window.__officeCanaryFinish = () => {
+      window.removeEventListener('keydown', count, true)
+      delete window.__officeCanaryFinish
+      return counts
+    }
+  }).catch(() => {})
+  evidence.expected = marker.length + Number(format === 'docx')
   const key = k => page.keyboard.press(k)
   if (format === 'xlsx') {
     await key('Control+Home')
@@ -73,5 +89,6 @@ export async function writeMarker(session, marker, format = 'docx') {
   await page.keyboard.press('Control+s')
   // Let the editor flush buffered keystrokes. The DAV read is the actual assertion.
   await sleep(2000)
+  evidence.events = await session.frame.evaluate(() => window.__officeCanaryFinish()).catch(() => null)
   await page.close()
 }

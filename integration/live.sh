@@ -71,9 +71,10 @@ else
 fi
 if [[ -n ${OC_SIDE:-} ]]; then
   export OC_IMAGE="$image" OC_CLOUD_IMAGE="$cloudImage"
-  node integration/sample.js
-  node integration/assert-dav.js
-  exit 0
+  failed=0
+  node integration/sample.js || failed=1
+  node integration/assert-dav.js || failed=1
+  exit "$failed"
 fi
 export READER_PASSWORD=$(openssl rand -hex 18)
 echo "::add-mask::$READER_PASSWORD"
