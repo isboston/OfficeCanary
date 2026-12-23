@@ -72,3 +72,23 @@ The first two matrix runs were red because the Collabora onboarding overlay inte
 | Collabora CODE | 26.04.6.2 → 26.04.7.1 | 22/24, candidate XLSX verification failures | 24/24 |
 
 Each count combines four attempts per format on each side. Neither run passed the entire matrix. The second run did not reproduce the XLSX failures and its baseline DOCX failure prevents a conclusion about that upgrade. Investigate input readiness and storage timing before attributing failures to a vendor. The second workflow produced an invalid-baseline report, reproduced locally from all six artifacts.
+
+## 0.3.1 diagnostic investigation
+
+[Attempt-level evidence](diagnostics.csv) covers three independent six-stack runs. Each run verified 80 of 84 edits. Counts include six extra attempts for each of the original problem scenarios, so these totals cannot rank products. Blank fields mean unavailable or inapplicable. Main round numbers start at zero and extra attempts at one.
+
+| Workflow | Evidence added | Observed failures |
+| --- | --- | --- |
+| [Input and DAV](https://github.com/isboston/OfficeCanary/actions/runs/51264542778) | Frame events, byte comparison and 15 s follow-up | Collabora XLSX twice, ONLYOFFICE baseline DOCX and candidate XLSX |
+| [Request counts](https://github.com/isboston/OfficeCanary/actions/runs/51264905442) | Nextcloud access log counters | Collabora XLSX, both ONLYOFFICE builds on PPTX and Euro-Office candidate DOCX open |
+| [Cell inspection](https://github.com/isboston/OfficeCanary/actions/runs/51266191966) | First-sheet marker search, partial matches and alternating delay | Collabora XLSX twice, ONLYOFFICE baseline PPTX and candidate XLSX |
+
+### What explains the earlier failures?
+
+The three 0.3.0 records contain no input counts, per-download evidence or surviving files. Two timeouts occurred in verification while reading DAV. The other check finished without finding the expected XLSX marker. None establishes a vendor defect.
+
+- Collabora CODE 26.04.7.1 XLSX failed 5 of 30 attempts. All five returned changed files. In the last run, both failures had the entire marker elsewhere on sheet 1, an empty B1 and an intact A1. One followed a two-second pause and one started immediately. Check the active cell after keyboard navigation. A longer wait alone did not eliminate the problem. Earlier runs did not inspect other cells.
+- ONLYOFFICE 9.4.0.129 DOCX failed 1 of 30 attempts. All 33 printable keydowns and Ctrl+S reached the frame. All 41 completed downloads across both observation windows matched the initial bytes. There were no callback counts for that run. In the next two runs four separate ONLYOFFICE PPTX/XLSX failures also returned original bytes and each had one matching connector POST. Successful ONLYOFFICE attempts had two in those runs. Capture the editor dirty state and callback status in a controlled reproduction before assigning cause.
+- Euro-Office 9.3.10.37 once failed to expose an editor surface within the open timeout. No input or storage conclusion is possible for that attempt.
+
+The last GET in one Collabora failure had only 105 ms remaining after 30 successful reads. A deadline during GET can mask an earlier content mismatch. No failed verification was rescued by the follow-up window. All three workflows correctly signalled issues.

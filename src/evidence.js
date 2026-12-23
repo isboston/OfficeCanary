@@ -36,7 +36,9 @@ export function evidence(d, t = en => en) {
   if (!d) return ''
   function read(r) {
     if (!r?.outcome) return ''
-    const label = Object.hasOwn(labels,r.outcome) ? t(...labels[r.outcome]) : '—'
+    const label = r.outcome==='marker_absent' && r.cell?.elsewhere
+      ? t('Marker outside B1','Метка вне B1')
+      : Object.hasOwn(labels,r.outcome) ? t(...labels[r.outcome]) : '—'
     return `<div><b>${label}</b> · GET ${count(r.downloads)}/${count(r.attempts)}
       · ${t('Different from upload','Отличаются от исходника')} ${count(r.changed)}
       ${r.cell ? `· B1 ${count(r.cell.length)} · ${t('Marker in another cell','Метка в другой ячейке')} ${r.cell.elsewhere?'✓':'—'}` : ''}

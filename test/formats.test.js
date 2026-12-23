@@ -27,7 +27,7 @@ test('XLSX verifies cell addresses and resolves referenced rich shared strings o
   await verify(()=>bytes(zip),'marker',1000,'xlsx')
   zip.file(path,xml.replace('</row>','<c r="C1" t="s"><v>1</v></c></row>'))
   const trace={}
-  await assert.rejects(verify(()=>bytes(zip),'marker',50,'xlsx',trace),/absent/)
+  await assert.rejects(verify(()=>bytes(zip),'marker',50,'xlsx',trace),/outside B1/)
   assert.equal(trace.cell.elsewhere,true)
   assert.equal(trace.cell.length,0)
   zip.file(path,xml.replace('</row>','<c r="B1" t="inlineStr"><is><t>partial</t></is></c></row>'))

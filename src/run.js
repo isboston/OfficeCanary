@@ -59,6 +59,7 @@ export async function verify(read, marker, timeout, format = 'docx', trace = {},
     }
     await sleep(Math.min(1000, Math.max(0, Math.ceil(end - performance.now()))))
   } while (performance.now() < end)
+  if (trace.cell?.elsewhere) throw new CheckError('Marker found outside B1. Check active cell and keyboard focus')
   throw new CheckError('Marker absent in downloaded file before deadline. Check editor input, save callback and storage')
 }
 
