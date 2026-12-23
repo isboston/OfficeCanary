@@ -62,3 +62,13 @@ The first two matrix runs were red because the Collabora onboarding overlay inte
 | onlyoffice/documentserver | `ca17889f10b11141cc6441836aebdd2835cf3e1b49681b2fd6e155c94b7850b3` |
 | ghcr.io/euro-office/documentserver | `cf72abbbd8a1b2ab0516eb5f5a486c826debe763e1b73cf287d332443d03e486` |
 | collabora/code | `4bd55e0ce1d019bd491c661136c69eac51d8e2d0b273ce3d3da33f54f2fc798d` |
+
+## Upgrade Guard 0.3.0 · Nextcloud 33.0.12
+
+| Editor | Baseline → candidate | [First run](https://github.com/isboston/OfficeCanary/actions/runs/51067806689) | [Fresh stacks](https://github.com/isboston/OfficeCanary/actions/runs/51261759951) |
+| --- | --- | --- | --- |
+| ONLYOFFICE Docs | 9.4.0.129 → 10.0.0.169 | 24/24 | 23/24, baseline DOCX verification timeout |
+| Euro-Office | 9.3.9.37 → 9.3.10.37 | 24/24 | 24/24 |
+| Collabora CODE | 26.04.6.2 → 26.04.7.1 | 22/24, candidate XLSX verification failures | 24/24 |
+
+Each count combines four attempts per format on each side. Neither run passed the entire matrix. The second run did not reproduce the XLSX failures and its baseline DOCX failure prevents a conclusion about that upgrade. Investigate input readiness and storage timing before attributing failures to a vendor. The second workflow produced an invalid-baseline report, reproduced locally from all six artifacts.

@@ -21,7 +21,7 @@ npm ci
 npm run guard -- examples/guard
 ```
 
-Open the generated report at `reports/upgrade/index.html`. **Exit 1 is expected for this example.** In [this run](https://github.com/isboston/OfficeCanary/actions/runs/51067806689), 70 of 72 saves were verified. Two Collabora CODE XLSX checks could not confirm the marker within 40 seconds. This alone cannot identify the cause.
+Open the generated report at `reports/upgrade/index.html`. **Exit 1 is expected for this example.** In [this run](https://github.com/isboston/OfficeCanary/actions/runs/51067806689), 70 of 72 saves were verified. Two Collabora CODE XLSX checks could not confirm the marker within 40 seconds. Both XLSX failures disappeared on fresh stacks, where one baseline DOCX check timed out instead. See [both runs](docs/acceptance.md#upgrade-guard-030--nextcloud-33012) before interpreting the example.
 
 ### Running your own comparison
 
