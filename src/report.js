@@ -1,3 +1,4 @@
+import { evidence } from './evidence.js'
 import { mkdir, writeFile, rename } from 'node:fs/promises'
 import { CheckError } from './config.js'
 
@@ -38,6 +39,7 @@ i{height:6px;background:#329b8e;border-radius:4px;display:block}section{flex:1}s
 <h1>${ok ? '<b>' + esc((report.format || 'docx').toUpperCase()) + ' save verified</b>' : '<em>Check failed</em>'}</h1>
 ${steps.map(s=>`<article><span>${esc(s.id)}</span><section><i style="width:${100*s.ms/peak}%"></i></section>
 ${s.ms} ms ${s.ok ? '<b>PASS</b>' : '<em>FAIL</em>'}</article>${s.error ? '<p>'+esc(s.error)+'</p>' : ''}`).join('')}
+${evidence(report.diagnostics)}
 ${report.leftover ? '<p>Inspect manually: '+esc(report.leftover)+'</p>' : ''}</main>
 <p><small>Scenario · ${esc(report.scenario)} · Timings include browser and storage waits.</small></p></html>`
 }

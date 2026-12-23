@@ -4,7 +4,7 @@ import { documentBytes } from './docx.js'
 
 // Loopback-only browser fixture. No real credentials, server or office engine.
 export async function fixture(editor, fault) {
-  let file, name, changed = false
+  let pending, file, name, changed = false
   const server = createServer(async (req,res) => {
     const path = req.url
     const reply = (value='', code=200, type='text/html') => {
@@ -22,7 +22,11 @@ export async function fixture(editor, fault) {
       }
       if (!file || !path.endsWith('/'+name)) return reply('',404)
       if (req.method === 'PROPFIND') return reply(`<d:multistatus xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><oc:fileid>${changed && fault==='replace'?43:42}</oc:fileid><d:getetag>"demo"</d:getetag></d:multistatus>`,207,'application/xml')
-      if (req.method === 'GET') return reply(file,200,'application/octet-stream')
+      if (req.method === 'GET') {
+        const current = file
+        if (pending) { file = pending; pending = undefined }
+        return reply(current,200,'application/octet-stream')
+      }
       if (req.method === 'DELETE' && req.headers['if-match'] === '"demo"') {
         file = undefined
         return reply('',204)
@@ -46,7 +50,8 @@ export async function fixture(editor, fault) {
     if (path === '/flush') {
       let text = ''
       for await (const chunk of req) text += chunk
-      if (fault !== 'lost') file = await documentBytes(text)
+      if (fault === 'late') pending = await documentBytes(text)
+      else if (fault !== 'lost') file = await documentBytes(text)
       changed = true
       return reply()
     }

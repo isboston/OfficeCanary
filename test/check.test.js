@@ -47,6 +47,12 @@ for (const [editor, fault] of [['onlyoffice'],['eurooffice'],['collabora'],['onl
     t.after(server.close)
     const report=await run(config({...env, OC_URL:server.url, OC_EDITOR:editor}),'demo')
     assert.equal(report.ok,!fault,JSON.stringify(report))
+    const {input,dav} = report.diagnostics
+    assert.equal(input.events.printable,input.expected)
+    assert.equal(input.events.save,1)
+    assert.equal(dav.outcome,fault==='lost'?'marker_absent':'verified')
+    assert.ok(dav.downloads>0)
+    assert.match(html(report),/Editor frame keys/)
     assert.equal(server.exists(),fault==='replace')
     assert.equal(report.steps.find(s=>!s.ok)?.id, fault==='lost'?'verify':fault?'cleanup':undefined)
     assert.ok(!JSON.stringify(report).includes(env.OC_PASSWORD))

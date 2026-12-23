@@ -10,12 +10,12 @@ function measure(sample) {
   requireValue(sample.mode === 'live' && sample.schema === 1 &&
     sample.scenario === 'nextcloud-'+sample.format+'-save-v1' &&
     typeof sample.ok === 'boolean' && Array.isArray(sample.steps),'Invalid live sample')
-  if (!sample.ok) return { failed:sample.steps.find(s=>!s.ok)?.id || 'unknown' }
+  if (!sample.ok) return { diagnostics:sample.diagnostics, failed:sample.steps.find(s=>!s.ok)?.id || 'unknown' }
   requireValue(sample.steps.length === stages.length && sample.steps.every((step,i)=>
     step.id===stages[i] && step.ok===true && Number.isSafeInteger(step.ms) && step.ms>=0),
     'Incomplete or invalid successful sample')
   const [open,edit,verify]=sample.steps.slice(3,6).map(s=>s.ms)
-  return {open,edit,verify,ms:open+edit+verify}
+  return {diagnostics:sample.diagnostics,open,edit,verify,ms:open+edit+verify}
 }
 
 function summarize(batch, format) {

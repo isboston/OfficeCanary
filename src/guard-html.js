@@ -1,3 +1,4 @@
+import { evidence } from './evidence.js'
 import { readFileSync } from 'node:fs'
 const css=readFileSync(new URL('./guard.css',import.meta.url),'utf8')
 const names={onlyoffice:'ONLYOFFICE Docs',eurooffice:'Euro-Office',collabora:'Collabora CODE'}
@@ -9,7 +10,7 @@ const verdict={pass:t('Passed','Пройдено'),review:t('Review timing','П�
   invalid:t('Invalid baseline','Сбой базы'),failed:t('Check failed','Сбой проверки')}
 function details(side,label){
   return `<div><strong>${label}</strong><table><thead><tr><th>#</th><th>${t('Open','Открытие')}</th><th>${t('Edit','Правка')}</th><th>${t('Verify','Проверка')}</th><th>Σ</th></tr></thead><tbody>
-    ${[side.first,...side.warm].map((v,i)=>`<tr><td>${i||t('First','Старт')}</td>${v.failed?`<td colspan="4">${esc(v.failed)} ✕</td>`:[v.open,v.edit,v.verify,v.ms].map(ms=>`<td>${duration(ms)}</td>`).join('')}</tr>`).join('')}
+    ${[side.first,...side.warm].map((v,i)=>`<tr><td>${i||t('First','Старт')}</td>${v.failed?`<td colspan="4">${esc(v.failed)} ✕</td>`:[v.open,v.edit,v.verify,v.ms].map(ms=>`<td>${duration(ms)}</td>`).join('')}</tr>${v.diagnostics?`<tr><td colspan="5"><details><summary>${t('Diagnostics','Диагностика')}</summary>${evidence(v.diagnostics,t)}</details></td></tr>`:''}`).join('')}
     </tbody></table></div>`
 }
 const base=t('Baseline','База'),next=t('Candidate','Обновление')
