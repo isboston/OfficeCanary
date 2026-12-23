@@ -26,7 +26,16 @@ test('XLSX verifies cell addresses and resolves referenced rich shared strings o
   zip.file(path,xml.replace('</row>','<c r="B1" t="inlineStr"><is><t>marker</t></is></c></row>'))
   await verify(()=>bytes(zip),'marker',1000,'xlsx')
   zip.file(path,xml.replace('</row>','<c r="C1" t="s"><v>1</v></c></row>'))
-  await assert.rejects(verify(()=>bytes(zip),'marker',50,'xlsx'),/absent/)
+  const trace={}
+  await assert.rejects(verify(()=>bytes(zip),'marker',50,'xlsx',trace),/absent/)
+  assert.equal(trace.cell.elsewhere,true)
+  assert.equal(trace.cell.length,0)
+  zip.file(path,xml.replace('</row>','<c r="B1" t="inlineStr"><is><t>partial</t></is></c></row>'))
+  const partial={}
+  await assert.rejects(verify(()=>bytes(zip),'somepartial',50,'xlsx',partial),/absent/)
+  assert.deepEqual(partial.fragment,{prefix:0,suffix:7})
+  assert.equal(partial.cell.elsewhere,false)
+  assert.doesNotMatch(JSON.stringify(partial),/partial/)
 })
 
 test('PPTX verifies slide text across runs and ignores notes',async()=>{
