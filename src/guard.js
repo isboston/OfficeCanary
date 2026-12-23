@@ -32,7 +32,7 @@ export function guard(batches, {percent=20, floorMs=1000}={}) {
   requireValue([percent,floorMs].every(v=>Number.isFinite(v) && v>=0),'Invalid timing threshold')
   requireValue(Array.isArray(batches) && batches.length>0,'No measurements supplied')
   const groups = new Map()
-  for (const {meta,samples} of batches) {
+  for (const {meta,samples,repeats=[]} of batches) {
     requireValue(editors.includes(meta?.editor) && sides.includes(meta.side),'Invalid editor or side')
     const group = groups.get(meta.editor) || {}
     requireValue(!group[meta.side],'Duplicate measurement batch')
@@ -42,7 +42,10 @@ export function guard(batches, {percent=20, floorMs=1000}={}) {
       samples.every(s=>s.editor===meta.editor && s.target && s.target===samples[0].target &&
         s.release && s.release===samples[0].release && formats.includes(s.format)),
       'Inconsistent or incomplete batch')
-    group[meta.side]={meta,samples}
+    requireValue(Array.isArray(repeats) && repeats.every(s=>s.editor===meta.editor &&
+      s.target===samples[0].target && s.release===samples[0].release && formats.includes(s.format)),
+      'Inconsistent diagnostic repeats')
+    group[meta.side]={meta,samples,repeats}
     groups.set(meta.editor,group)
   }
   const pairs=[]
@@ -61,7 +64,10 @@ export function guard(batches, {percent=20, floorMs=1000}={}) {
       const delta = before.median && after.median != null ? (after.median/before.median-1)*100 : null
       const limit = Math.max(before.median*(1+percent/100),before.median+floorMs)
       const slow = after.warm.filter(s=>s.ms>limit).length>=2
-      const status = before.failed ? 'invalid' : after.failed ? 'failed' : slow ? 'review' : 'pass'
+      const extra = batch => batch.repeats.filter(s=>s.format===format).map(measure)
+      before.extra=extra(a)
+      after.extra=extra(b)
+      const status = before.failed || before.extra.some(s=>s.failed) ? 'invalid' : after.failed || after.extra.some(s=>s.failed) ? 'failed' : slow ? 'review' : 'pass'
       return {format,before,after,delta,status}
     })
     pairs.push({editor,baseline:a.meta,candidate:b.meta,rows})

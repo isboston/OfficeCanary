@@ -50,3 +50,16 @@ test('HTML escapes operator labels and includes both languages',()=>{
   assert.match(html,/Русский/)
   assert.match(html,/24 \/ 24/)
 })
+
+test('diagnostic failures affect decisions without changing timing medians',()=>{
+  const a=batch('baseline'), b=batch('candidate')
+  b.repeats=[{...b.samples[0],ok:false,diagnostics:{dav:{outcome:'marker_absent'}}}]
+  const report=guard([a,b])
+  assert.equal(report.status,'failed')
+  assert.equal(report.pairs[0].rows[0].after.median,10000)
+  assert.match(render(report),/Метка не найдена/)
+  a.repeats=[{...a.samples[0],ok:false}]
+  assert.equal(guard([a,b]).status,'invalid')
+  b.repeats[0].release='unrelated'
+  assert.throws(()=>guard([a,b]))
+})

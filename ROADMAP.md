@@ -26,6 +26,12 @@ The first release gate is a reproducible answer to one question. After the last 
 - [x] Separate first attempts from three repeats and apply configurable timing thresholds.
 - [x] Publish a replayable example and interactive English/Russian HTML report.
 
+## 0.3.1 · Failure diagnostics
+
+- [x] Separate a verification deadline from a full GET timeout.
+- [x] Count input events, file changes and connector requests without logging document contents.
+- [x] Observe late writes separately and rerun intermittent scenarios outside the timing median.
+
 ## 0.4 · OfficeArena Live
 
 - [ ] Share one fixture between two real accounts in separate browser contexts.

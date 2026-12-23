@@ -28,3 +28,20 @@ Extract the guard artifacts into one directory, keeping the *-baseline.json and 
     npm run guard -- measurements comparison
 
 One or more complete pairs are supported. Set OC_REQUIRE_ALL=1 to require all three. Exit 0 means every row passed. Exit 1 means at least one issue in a generated report. Treat input errors or a missing fresh report as inconclusive. Use a new output directory for each run.
+
+## Reading diagnostics in 0.3.1
+
+Expand a format and select **Diagnostics** under an attempt. Earlier JSON batches still work and have no event counters. The paired workflow also writes *-repeats.json for six extra XLSX attempts on Collabora candidate and six DOCX attempts on ONLYOFFICE baseline. Extract those files alongside the main batches to include the extra checks. Failures affect the row verdict but extra timings never enter the median. A missing repeat file excludes that extra series, so check the count (12 expected on these stacks) and all probe job statuses.
+
+| Observation | Interpretation and next check |
+| --- | --- |
+| Fewer printable keydowns than expected or no Ctrl+S | Inspect focus, overlays and readiness. Events are counted in the selected frame. Nested frames and intercepted events can change counts. Full counts do not confirm that the editor applied the edit. |
+| deadline_during_get | A GET with a shortened budget timed out. Check lastBudgetMs before diagnosing a network issue. |
+| get_timeout or get_error | A full 15-second GET timed out or a request failed. Check HTTP status in the raw sample and Nextcloud availability. |
+| marker_absent | The last readable file lacked the marker. Compare successful downloads with changed bytes. A rewritten archive can still lack the edit. |
+| verified in followUp | The marker was observed only after the deadline. Correlate editor flush and storage timestamps. The original attempt remains failed. |
+| unreadable or content_mismatch | Check file format, preserved text, duplicate markers and the XLSX B1 location. |
+
+The 40-second CI verification budget starts after edit and close. In paired CI runs only, a timeout or absent marker triggers up to 15 seconds of further polling before cleanup. No edit is retried on that file. Independent repeats use fresh documents.
+
+In the disposable stack, request counts come from the Nextcloud access log during the attempt, including follow-up and cleanup. The parser counts matching canary DAV GETs and connector POSTs (track or WOPI contents). These include session notifications and may include delayed requests from a preceding attempt. Missing matches can mean a different route or log format. HTTP success cannot prove persistence. Only counts are retained. Browser key values, URLs, cookies, document contents and raw access logs are excluded.

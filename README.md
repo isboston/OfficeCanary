@@ -6,9 +6,11 @@ A one-shot DOCX, XLSX or PPTX save probe for administrators. A browser types a u
 
 [Инструкция на русском](docs/admin.ru.md) · [Architecture](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Live acceptance](docs/acceptance.md)
 
-## Upgrade Guard · 0.3.0
+## Upgrade Guard · 0.3.1
 
 **Will users still be able to save after the update?** Compare two builds per editor across DOCX, XLSX and PPTX. Open the offline report in English or Russian, filter to issues and expand any row for individual measurements.
+
+New in 0.3.1 · [Inspect keyboard events, WebDAV reads and late writes](docs/upgrade.md#reading-diagnostics-in-031) for each fresh attempt. The example below preserves the original 0.3.0 failures.
 
 ![Upgrade Guard showing a failed XLSX verification on a real test stack](docs/upgrade.png)
 

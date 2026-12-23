@@ -11,7 +11,10 @@ const verdict={pass:t('Passed','Пройдено'),review:t('Review timing','П�
 function details(side,label){
   return `<div><strong>${label}</strong><table><thead><tr><th>#</th><th>${t('Open','Открытие')}</th><th>${t('Edit','Правка')}</th><th>${t('Verify','Проверка')}</th><th>Σ</th></tr></thead><tbody>
     ${[side.first,...side.warm].map((v,i)=>`<tr><td>${i||t('First','Старт')}</td>${v.failed?`<td colspan="4">${esc(v.failed)} ✕</td>`:[v.open,v.edit,v.verify,v.ms].map(ms=>`<td>${duration(ms)}</td>`).join('')}</tr>${v.diagnostics?`<tr><td colspan="5"><details><summary>${t('Diagnostics','Диагностика')}</summary>${evidence(v.diagnostics,t)}</details></td></tr>`:''}`).join('')}
-    </tbody></table></div>`
+    </tbody></table>
+    ${side.extra?.length ? `<details><summary>${t('Extra checks outside median','Вне медианы')} · ${side.extra.filter(s=>!s.failed).length}/${side.extra.length}</summary>
+    ${side.extra.map((v,i)=>`<p>#${i+1} · ${v.failed?esc(v.failed)+' ✕':duration(v.ms)+' s ✓'}</p>${evidence(v.diagnostics,t)}`).join('')}</details>` : ''}
+    </div>`
 }
 const base=t('Baseline','База'),next=t('Candidate','Обновление')
 function card(pair){
@@ -33,11 +36,13 @@ export function render(report){
   const rows=report.pairs.flatMap(p=>p.rows)
   const passed=rows.filter(r=>r.status==='pass').length
   const checks=rows.flatMap(r=>[r.before,r.after]).flatMap(s=>[s.first,...s.warm])
+  const extra=rows.flatMap(r=>[...r.before.extra,...r.after.extra])
   const ok=checks.filter(s=>!s.failed).length
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OfficeCanary · Upgrade Guard</title><style>${css}</style></head><body><aside><nav><div class="brand"><svg viewBox="0 0 40 40" fill="#ffda58"><path d="M2 10l14 5C20 1 34 6 34 14l6 3-7 2C26 36 16 32 9 29l-7 2 7-10z"/><circle cx="28" cy="13" r="2" fill="#10293e"/></svg>OfficeCanary</div><button id="lang">Русский</button></nav>
 <div class="hero"><h1>Upgrade Guard</h1><p>Nextcloud ${esc(report.pairs[0].baseline.nextcloud)} · ${t('Open → edit → verify saved file','Открыть → изменить → проверить сохранённый файл')} · ${t('Median of 3 repeats','Медиана 3 повторов')}</p></div></aside>
 <main><section class="metrics"><div>${t('Verified saves','Записей проверено')}<strong>${ok} / ${checks.length}</strong></div><div>${t('Passed scenarios','Сценариев пройдено')}<strong>${passed} / ${rows.length}</strong></div><div>${t('Needs review','Требуют внимания')}<strong>${rows.length-passed}</strong></div></section>
+${extra.length?`<p>${t('Additional diagnostic checks passed (excluded from medians)','Дополнительные проверки пройдены (вне медиан)')} · ${extra.filter(s=>!s.failed).length} / ${extra.length}</p>`:''}
 <div class="toolbar"><span>${t('Select a format row for individual measurements.','Нажмите на строку формата для просмотра замеров.')}</span>
 <div><button id="filter" aria-pressed="false">${t('Issues only','Только проблемы')}</button><button onclick="print()">PDF</button></div></div>
 <p id="empty" hidden>${t('No issues flagged.','Замечаний нет.')}</p>
