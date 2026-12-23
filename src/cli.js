@@ -6,6 +6,10 @@ import { compare, save } from './report.js'
 import { fixture } from './demo.js'
 
 async function main([command, a, b]) {
+  if (command === 'guard') {
+    const {upgrade}=await import('./upgrade.js')
+    return upgrade(a,b)
+  }
   if (command === 'compare') {
     if (!a || !b) throw new CheckError('compare requires two report JSON paths')
     const load = async path => JSON.parse(await readFile(path,'utf8'))
@@ -14,7 +18,7 @@ async function main([command, a, b]) {
     return diff.status === 'both passed' ? 0 : 1
   }
   if (!['check','demo','validate'].includes(command)) {
-    console.log('Usage: node src/cli.js demo [lost|replace] | validate | check | compare BEFORE.json AFTER.json')
+    console.log('Usage: node src/cli.js demo [lost|replace] | validate | check | compare BEFORE.json AFTER.json | guard INPUT_DIR [OUTPUT_DIR]')
     return command && command !== '--help' ? 2 : 0
   }
   if (existsSync('.env')) process.loadEnvFile()
