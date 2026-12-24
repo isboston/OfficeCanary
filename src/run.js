@@ -138,5 +138,6 @@ export async function run(cfg, mode = 'live', onOpened) {
       catch { result.ok = false; result.leftover = name }
     }
   }
+  if (counts) console.log('Browser response counts',cfg.format,JSON.stringify(counts))
   return result
 }
