@@ -34,6 +34,13 @@ jobs:
           docker pull --platform linux/amd64 "$target"
           digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$target")
           echo "$digest" | tee result/digest
+          docker image inspect "$target" > result/image-inspect.json
+          uname -a > result/runner.txt
+          docker version > result/docker-version.txt
+          for scanner in aquasec/trivy:0.77.0 anchore/syft:v1.58.0 anchore/grype:v0.124.0; do
+            docker pull "$scanner" >/dev/null
+            docker image inspect "$scanner" --format '{{.Id}} {{json .RepoDigests}}' >> result/scanner-images.txt
+          done
           for attempt in 1 2 3; do
             if docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/result:/out" aquasec/trivy:0.77.0 image --image-src docker --scanners vuln --timeout 15m --format json --output /out/report.json "$target"; then
               date -u +%FT%TZ > result/done
@@ -71,4 +78,4 @@ jobs:
         with:
           name: image-${{ matrix.editor }}
           path: result/
-          retention-days: 3
+          retention-days: 90

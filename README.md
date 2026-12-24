@@ -1,6 +1,6 @@
 # OfficeCanary
 
-For a reproducible package-level CVE example, see [the offline evidence and instructions](examples/cve/repro/README.md). Security findings describe package evidence; exploitability in the office service is not established. The dashboard shows mapping coverage and unresolved scanner observations for each product. Debian 13 reconciliation currently covers OpenSSL only, while Ubuntu 24.04 covers supported Debian packages with available source records. Differences in coverage prevent treating counts as a vendor security ranking.
+OfficeCanary has two functions: a Nextcloud save probe and a package security dashboard for office release images. Start with the [security dashboard guide](docs/security.md) for its evidence model, coverage, limitations and replay instructions. The [offline example](examples/cve/repro/README.md) reproduces one historical package finding.
 
 **Can someone edit a document in Nextcloud and get the change back from storage?**
 
@@ -16,7 +16,7 @@ For an automatic NVD keyword search, run `npm run cve:search -- reports/cve` (No
 
 [Release dashboard](https://isboston.github.io/OfficeCanary/) compares Trivy with Grype using a Syft inventory for the latest Linux amd64 images. The daily Scan release images workflow resolves GitHub releases for ONLYOFFICE and Euro-Office and the Docker Hub latest digest for CODE. The CVE research page workflow reads the latest completed scan artifacts. Each scanner counts distinct CVEs at its own maximum severity. Grype includes related CVE aliases. The headline counts the union. Syft reports inventory entries. Package databases may be absent in minimal images. Binary matches can miss vendor backports. The workflow searches regular .json, .sbom, .cdx and .spdx files in the exported image for SPDX and CycloneDX JSON inventories. Files above 64 MiB stop extraction. For SPDX 3 JSON-LD graphs the extractor projects software_Package names, versions and package URLs into CycloneDX 1.5. Relationships, build scope and patch status are not inferred. Grype checks each inventory. Additional CVEs are the union of inventory CVE IDs minus the union of Trivy and Grype-on-Syft IDs for that image. Null means missing or incomplete evidence. The files may describe dependencies or build inputs. Their provenance and runtime reachability are not verified. Review coverage before comparing results. Missing package classes are not clean scans. Local NVD searches are separate.
 
-To reproduce the page, download the three image-* artifacts into input/image-<editor>/ and run node src/cve-pages.js within three days of the scan.
+See the [security dashboard guide](docs/security.md) for evidence retention and replay instructions.
 
 An offline, manually curated report compares findings for ONLYOFFICE, Collabora and Euro-Office at operator-supplied versions. Run `npm run cve -- examples/cve/demo.json reports/cve/index.html` and open the HTML file. The example contains fictional CVEs, not security research.
 

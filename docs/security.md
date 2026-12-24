@@ -1,0 +1,27 @@
+# Security dashboard
+
+OfficeCanary has two independent functions. The save probe checks whether edits made through Nextcloud reach storage. The security dashboard studies package vulnerability evidence in release images for ONLYOFFICE Docs, Collabora CODE and Euro-Office DocumentServer. The image scanner does not exercise a deployed service or establish exploitability.
+
+## Review the evidence
+
+Open the [dashboard](https://isboston.github.io/OfficeCanary/), select a product and expand a CVE. The row identifies the reported packages and sources. An affected-package status requires a supported distribution record and version match. An unverified status includes missing or ambiguous mappings. Coverage is shown as scanner package occurrences, which may count the same package more than once. Debian 13 reconciliation currently maps OpenSSL only. Ubuntu reconciliation targets Ubuntu 24.04. Embedded SBOM entries can describe build dependencies and their presence does not prove that a component is reachable at runtime.
+
+The oldest fix notice measures elapsed time between a distribution notice and the scan. It does not measure a vendor's response time. The history records observed episodes starting 2026-12-24. A finding is closed only when the current finding has complete matching evidence and the previously affected package versions meet the fix threshold. A missing finding stays open pending evidence. Reintroduced findings start a new episode.
+
+The independent vendor lookup records CVE mentions in release notes and published GitHub repository security advisories. For GitHub advisories it preserves declared package ecosystems, version ranges, first patched versions and timestamps. These are evidence for human review, not an automatic product applicability decision. A missing mention is not a security verdict. The lookup does not cover all vendor publications or all downstream forks.
+
+## Reproduce the reconciliation
+
+The [offline example](../examples/cve/repro/README.md) verifies one historical package match without network access. Its saved input is a snapshot, not proof of exploitability or current status.
+
+For a complete run, download `reconciliation-sources` from the desired [CVE research page workflow](https://github.com/isboston/OfficeCanary/actions/workflows/cve-pages.yml) into `source-capture`. It contains source responses with SHA-256 hashes, missing-source entries, the code and history revisions, the input history and the scan run ID. Download the three `image-*` artifacts from that specific [Scan release images workflow](https://github.com/isboston/OfficeCanary/actions/workflows/images.yml), and extract them under `input/image-onlyoffice`, `input/image-collabora` and `input/image-eurooffice`. Check out the recorded code revision and copy `source-capture/history-before.json` to `history-store/history.json`. Use the recorded Node version and Linux with `dpkg`, then execute:
+
+```sh
+OC_SOURCE_REPLAY=source-capture node src/cve-pages.js
+```
+
+Replay rejects a missing source or a hash mismatch and avoids fetching replacement sources. Use a copy of the corresponding history revision to compare the historical result. The workflow output also includes the scanner JSON, Syft inventory, embedded SBOM inputs, image inspection, image and scanner digests, runner information and scan timestamps. Artifacts are retained for 90 days, subject to repository settings. After expiry, retained history and the offline example remain available, but full reconstruction requires separately archived artifacts.
+
+The reconciliation snapshot enables replay of source inputs. It does not include the scanners' vulnerability databases, so rerunning Trivy or Grype later can produce different results even on the same image. The saved scanner outputs are the evidence of what was actually observed. Scanner image tags are recorded with their resolved digests, while the target image digest identifies the scanned release. Independently verify the image and sources if the threat model requires supply-chain attestation.
+
+Run the CVE tests with `node --test test/cve*.test.js`. For the wider save-probe suite, install project dependencies and the browser as described in the main README.
