@@ -25,6 +25,7 @@ jobs:
       - run: npm ci && npx playwright install --with-deps chromium
       - run: bash integration/live.sh "$EDITOR_NAME"
         env:
+          OC_HTTP_SUMMARY: '1'
           EDITOR_NAME: ${{ matrix.editor }}
       - uses: actions/upload-artifact@v4
         if: always()

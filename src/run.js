@@ -92,11 +92,21 @@ export async function run(cfg, mode = 'live', onOpened) {
     } finally { row.ms = Math.round(performance.now() - start) }
   }
 
-  let browser, original
+  let browser, original, counts
   try {
     browser = await step('browser', () => chromium.launch({channel: cfg.channel}))
     const context = await browser.newContext({acceptDownloads:false})
     context.setDefaultTimeout(30000)
+    if (process.env.OC_HTTP_SUMMARY==='1' && cfg.editor==='onlyoffice' && cfg.target==='acceptance') {
+      counts={open:{responses:0,br:0},edit_close:{responses:0,br:0},verify:{responses:0,br:0}}
+      context.on('response', response=>{
+        const bucket=counts[result.steps.at(-1)?.id]
+        if (!bucket || !response.url().startsWith('http://127.0.0.1:8081/')) return
+        bucket.responses++
+        const encoding=response.headers()['content-encoding']||''
+        if (encoding.toLowerCase().split(',').some(x=>x.trim()==='br')) bucket.br++
+      })
+    }
     const page = await context.newPage()
     await step('login', () => login(page, cfg))
     await step('upload', async () => file.upload(original = await formats[cfg.format].create()))
