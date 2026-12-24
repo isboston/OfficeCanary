@@ -1,5 +1,7 @@
 # OfficeCanary
 
+For a reproducible package-level CVE example, see [the offline evidence and instructions](examples/cve/repro/README.md). Security findings describe package evidence; exploitability in the office service is not established. The dashboard shows mapping coverage and unresolved scanner observations for each product. Debian 13 reconciliation currently covers OpenSSL only, while Ubuntu 24.04 covers supported Debian packages with available source records. Differences in coverage prevent treating counts as a vendor security ranking.
+
 **Can someone edit a document in Nextcloud and get the change back from storage?**
 
 A one-shot DOCX, XLSX or PPTX save probe for administrators. A browser types a unique marker, closes the editor, then an independent WebDAV client downloads the file and inspects the corresponding OOXML parts. A green connection check alone cannot pass this test.

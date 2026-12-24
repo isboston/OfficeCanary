@@ -1,0 +1,331 @@
+{
+  "image": "onlyoffice/documentserver@sha256:ca17889f10b11141cc6441836aebdd2835cf3e1b49681b2fd6e155c94b7850b3",
+  "source": "https://raw.githubusercontent.com/canonical/ubuntu-security-notices/main/osv/cve/2026/UBUNTU-CVE-2026-150246.json",
+  "osv": {
+    "schema_version": "1.9.2",
+    "id": "UBUNTU-CVE-2026-150246",
+    "details": "A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the filesystem prefix for account databases. A local attacker able to control a string that a privileged process passes as an argument to usermod, such as a user's real name stored by AccountsService, could use this flaw, along with a symbolic link race, to overwrite the system password file and gain root privileges.",
+    "aliases": [],
+    "upstream": [
+      "CVE-2026-150246"
+    ],
+    "related": [
+      "USN-9867-1"
+    ],
+    "severity": [
+      {
+        "type": "CVSS_V3",
+        "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "source": "CNA"
+      },
+      {
+        "type": "Ubuntu",
+        "score": "high",
+        "source": "SELF"
+      }
+    ],
+    "published": "2026-12-15T12:00:00Z",
+    "modified": "2026-12-17T11:43:25Z",
+    "affected": [
+      {
+        "package": {
+          "ecosystem": "Ubuntu:24.04:LTS",
+          "name": "shadow",
+          "purl": "pkg:deb/ubuntu/shadow@1:4.13+dfsg1-4ubuntu3.4?arch=source&distro=noble"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1:4.13+dfsg1-4ubuntu3.4"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1:4.13+dfsg1-1ubuntu1",
+          "1:4.13+dfsg1-3ubuntu1",
+          "1:4.13+dfsg1-4ubuntu1",
+          "1:4.13+dfsg1-4ubuntu3",
+          "1:4.13+dfsg1-4ubuntu3.2"
+        ],
+        "ecosystem_specific": {
+          "binaries": [
+            {
+              "binary_name": "libsubid4",
+              "binary_version": "1:4.13+dfsg1-4ubuntu3.4"
+            },
+            {
+              "binary_name": "login",
+              "binary_version": "1:4.13+dfsg1-4ubuntu3.4"
+            },
+            {
+              "binary_name": "passwd",
+              "binary_version": "1:4.13+dfsg1-4ubuntu3.4"
+            },
+            {
+              "binary_name": "uidmap",
+              "binary_version": "1:4.13+dfsg1-4ubuntu3.4"
+            }
+          ],
+          "availability": "No subscription required",
+          "priority_reason": "This is a local privilege escalation issue"
+        }
+      },
+      {
+        "package": {
+          "ecosystem": "Ubuntu:26.10",
+          "name": "shadow",
+          "purl": "pkg:deb/ubuntu/shadow@1:4.19.3-2ubuntu2.2?arch=source&distro=stonking"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1:4.19.3-2ubuntu2.2"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1:4.17.4-2ubuntu3",
+          "1:4.19.3-2ubuntu1",
+          "1:4.19.3-2ubuntu2",
+          "1:4.19.3-2ubuntu2.1"
+        ],
+        "ecosystem_specific": {
+          "binaries": [
+            {
+              "binary_name": "libsubid5",
+              "binary_version": "1:4.19.3-2ubuntu2.2"
+            },
+            {
+              "binary_name": "login.defs",
+              "binary_version": "1:4.19.3-2ubuntu2.2"
+            },
+            {
+              "binary_name": "passwd",
+              "binary_version": "1:4.19.3-2ubuntu2.2"
+            },
+            {
+              "binary_name": "uidmap",
+              "binary_version": "1:4.19.3-2ubuntu2.2"
+            }
+          ],
+          "availability": "No subscription required",
+          "priority_reason": "This is a local privilege escalation issue"
+        }
+      },
+      {
+        "package": {
+          "ecosystem": "Ubuntu:26.04:LTS",
+          "name": "shadow",
+          "purl": "pkg:deb/ubuntu/shadow@1:4.17.4-2ubuntu3.2?arch=source&distro=resolute"
+        },
+        "ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "1:4.17.4-2ubuntu3.2"
+              }
+            ]
+          }
+        ],
+        "versions": [
+          "1:4.17.4-2ubuntu2",
+          "1:4.17.4-2ubuntu3",
+          "1:4.17.4-2ubuntu3.1"
+        ],
+        "ecosystem_specific": {
+          "binaries": [
+            {
+              "binary_name": "libsubid5",
+              "binary_version": "1:4.17.4-2ubuntu3.2"
+            },
+            {
+              "binary_name": "login.defs",
+              "binary_version": "1:4.17.4-2ubuntu3.2"
+            },
+            {
+              "binary_name": "passwd",
+              "binary_version": "1:4.17.4-2ubuntu3.2"
+            },
+            {
+              "binary_name": "uidmap",
+              "binary_version": "1:4.17.4-2ubuntu3.2"
+            }
+          ],
+          "availability": "No subscription required",
+          "priority_reason": "This is a local privilege escalation issue"
+        }
+      }
+    ],
+    "references": [
+      {
+        "type": "REPORT",
+        "url": "https://ubuntu.com/security/CVE-2026-150246"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://www.cve.org/CVERecord?id=CVE-2026-150246"
+      },
+      {
+        "type": "REPORT",
+        "url": "https://github.com/Hexxit6/lpe-prefix-symlink"
+      },
+      {
+        "type": "ADVISORY",
+        "url": "https://ubuntu.com/security/notices/USN-9867-1"
+      }
+    ]
+  },
+  "package": {
+    "ID": "login@1:4.13+dfsg1-4ubuntu3.2",
+    "Name": "login",
+    "Identifier": {
+      "PURL": "pkg:deb/ubuntu/login@4.13%2Bdfsg1-4ubuntu3.2?arch=amd64&distro=ubuntu-24.04&epoch=1",
+      "UID": "866c51b94ba36ab8"
+    },
+    "Version": "4.13+dfsg1",
+    "Release": "4ubuntu3.2",
+    "Epoch": 1,
+    "Arch": "amd64",
+    "SrcName": "shadow",
+    "SrcVersion": "4.13+dfsg1",
+    "SrcRelease": "4ubuntu3.2",
+    "SrcEpoch": 1,
+    "Licenses": [
+      "BSD-3-Clause",
+      "GPL-1.0-only",
+      "GPL-2.0-or-later",
+      "public-domain",
+      "GPL-2.0-only"
+    ],
+    "Maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+    "Repository": {
+      "Class": "official"
+    },
+    "Layer": {
+      "Digest": "sha256:a60ef8ec184edb5ed91f5983f00261359fb2fe20f603e8d488b9477d32fcad70",
+      "DiffID": "sha256:d81fb2a7c6ee3be05fdefaa7fd223be219c1ab172083ec1b994c3ecda33ac0a8"
+    },
+    "InstalledFiles": [
+      "/usr/bin/faillog",
+      "/usr/bin/lastlog",
+      "/usr/bin/login",
+      "/usr/bin/newgrp",
+      "/usr/sbin/nologin",
+      "/usr/share/apport/package-hooks/source_shadow.py",
+      "/usr/share/doc/login/NEWS.Debian.gz",
+      "/usr/share/doc/login/changelog.Debian.gz",
+      "/usr/share/doc/login/copyright",
+      "/usr/share/lintian/overrides/login",
+      "/usr/share/man/cs/man5/faillog.5.gz",
+      "/usr/share/man/cs/man8/faillog.8.gz",
+      "/usr/share/man/cs/man8/lastlog.8.gz",
+      "/usr/share/man/cs/man8/nologin.8.gz",
+      "/usr/share/man/da/man1/newgrp.1.gz",
+      "/usr/share/man/da/man1/sg.1.gz",
+      "/usr/share/man/da/man8/nologin.8.gz",
+      "/usr/share/man/de/man1/login.1.gz",
+      "/usr/share/man/de/man1/newgrp.1.gz",
+      "/usr/share/man/de/man1/sg.1.gz",
+      "/usr/share/man/de/man5/faillog.5.gz",
+      "/usr/share/man/de/man5/login.defs.5.gz",
+      "/usr/share/man/de/man8/faillog.8.gz",
+      "/usr/share/man/de/man8/lastlog.8.gz",
+      "/usr/share/man/de/man8/nologin.8.gz",
+      "/usr/share/man/fr/man1/login.1.gz",
+      "/usr/share/man/fr/man1/newgrp.1.gz",
+      "/usr/share/man/fr/man1/sg.1.gz",
+      "/usr/share/man/fr/man5/faillog.5.gz",
+      "/usr/share/man/fr/man5/login.defs.5.gz",
+      "/usr/share/man/fr/man8/faillog.8.gz",
+      "/usr/share/man/fr/man8/lastlog.8.gz",
+      "/usr/share/man/fr/man8/nologin.8.gz",
+      "/usr/share/man/hu/man1/login.1.gz",
+      "/usr/share/man/hu/man1/newgrp.1.gz",
+      "/usr/share/man/hu/man8/lastlog.8.gz",
+      "/usr/share/man/id/man1/login.1.gz",
+      "/usr/share/man/it/man1/login.1.gz",
+      "/usr/share/man/it/man1/newgrp.1.gz",
+      "/usr/share/man/it/man1/sg.1.gz",
+      "/usr/share/man/it/man5/faillog.5.gz",
+      "/usr/share/man/it/man5/login.defs.5.gz",
+      "/usr/share/man/it/man8/faillog.8.gz",
+      "/usr/share/man/it/man8/lastlog.8.gz",
+      "/usr/share/man/it/man8/nologin.8.gz",
+      "/usr/share/man/ja/man1/login.1.gz",
+      "/usr/share/man/ja/man1/newgrp.1.gz",
+      "/usr/share/man/ja/man5/faillog.5.gz",
+      "/usr/share/man/ja/man5/login.defs.5.gz",
+      "/usr/share/man/ja/man8/faillog.8.gz",
+      "/usr/share/man/ja/man8/lastlog.8.gz",
+      "/usr/share/man/ko/man1/login.1.gz",
+      "/usr/share/man/man1/login.1.gz",
+      "/usr/share/man/man1/newgrp.1.gz",
+      "/usr/share/man/man1/sg.1.gz",
+      "/usr/share/man/man5/faillog.5.gz",
+      "/usr/share/man/man5/login.defs.5.gz",
+      "/usr/share/man/man8/faillog.8.gz",
+      "/usr/share/man/man8/lastlog.8.gz",
+      "/usr/share/man/man8/nologin.8.gz",
+      "/usr/share/man/pl/man1/newgrp.1.gz",
+      "/usr/share/man/pl/man1/sg.1.gz",
+      "/usr/share/man/pl/man5/faillog.5.gz",
+      "/usr/share/man/pl/man8/faillog.8.gz",
+      "/usr/share/man/pl/man8/lastlog.8.gz",
+      "/usr/share/man/ru/man1/login.1.gz",
+      "/usr/share/man/ru/man1/newgrp.1.gz",
+      "/usr/share/man/ru/man1/sg.1.gz",
+      "/usr/share/man/ru/man5/faillog.5.gz",
+      "/usr/share/man/ru/man5/login.defs.5.gz",
+      "/usr/share/man/ru/man8/faillog.8.gz",
+      "/usr/share/man/ru/man8/lastlog.8.gz",
+      "/usr/share/man/ru/man8/nologin.8.gz",
+      "/usr/share/man/sv/man1/newgrp.1.gz",
+      "/usr/share/man/sv/man1/sg.1.gz",
+      "/usr/share/man/sv/man5/faillog.5.gz",
+      "/usr/share/man/sv/man8/faillog.8.gz",
+      "/usr/share/man/sv/man8/lastlog.8.gz",
+      "/usr/share/man/sv/man8/nologin.8.gz",
+      "/usr/share/man/tr/man1/login.1.gz",
+      "/usr/share/man/uk/man1/login.1.gz",
+      "/usr/share/man/uk/man1/newgrp.1.gz",
+      "/usr/share/man/uk/man1/sg.1.gz",
+      "/usr/share/man/uk/man5/faillog.5.gz",
+      "/usr/share/man/uk/man5/login.defs.5.gz",
+      "/usr/share/man/uk/man8/faillog.8.gz",
+      "/usr/share/man/uk/man8/lastlog.8.gz",
+      "/usr/share/man/uk/man8/nologin.8.gz",
+      "/usr/share/man/zh_CN/man1/login.1.gz",
+      "/usr/share/man/zh_CN/man1/newgrp.1.gz",
+      "/usr/share/man/zh_CN/man1/sg.1.gz",
+      "/usr/share/man/zh_CN/man5/faillog.5.gz",
+      "/usr/share/man/zh_CN/man5/login.defs.5.gz",
+      "/usr/share/man/zh_CN/man8/faillog.8.gz",
+      "/usr/share/man/zh_CN/man8/lastlog.8.gz",
+      "/usr/share/man/zh_CN/man8/nologin.8.gz",
+      "/usr/share/man/zh_TW/man1/newgrp.1.gz"
+    ],
+    "AnalyzedBy": "dpkg"
+  },
+  "syft": {
+    "name": "login",
+    "version": "1:4.13+dfsg1-4ubuntu3.2",
+    "source": "shadow",
+    "sourceVersion": ""
+  }
+}
