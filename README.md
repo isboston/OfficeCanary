@@ -12,7 +12,7 @@ A one-shot DOCX, XLSX or PPTX save probe for administrators. A browser types a u
 
 For an automatic NVD keyword search, run `npm run cve:search -- reports/cve` (Node 22 or newer) and open `reports/cve/index.html`. The adjacent `cve.json` contains the results. Searches use `ONLYOFFICE`, `Collabora Online`, and `Euro-Office`, include all versions and follow NVD pagination. A match is only a candidate, not proof that the product or a particular installation is affected. Aliases, forks, versions and CVEs without those words may be missed. Check vendor advisories and CVE details before acting; do not compare raw counts as security scores. This is an inventory aid, not a penetration test. Uses the NVD API but is not endorsed or certified by NVD.
 
-[Release dashboard](https://isboston.github.io/OfficeCanary/) shows Trivy package results for the latest Linux amd64 images. The daily Scan release images workflow resolves GitHub releases for ONLYOFFICE and Euro-Office and the Docker Hub latest digest for CODE. The CVE research page workflow reads the latest completed scan artifacts. Each CVE counts once per image at its maximum severity. Review coverage before comparing results. Missing package classes are not clean scans. Local NVD searches are separate.
+[Release dashboard](https://isboston.github.io/OfficeCanary/) compares Trivy with Grype using a Syft inventory for the latest Linux amd64 images. The daily Scan release images workflow resolves GitHub releases for ONLYOFFICE and Euro-Office and the Docker Hub latest digest for CODE. The CVE research page workflow reads the latest completed scan artifacts. Each scanner counts distinct CVEs at its own maximum severity. Grype includes related CVE aliases. The headline counts the union. Syft reports inventory entries. Package databases may be absent in minimal images. Binary matches can miss vendor backports. The workflow records common metadata paths and does not import vendor SBOMs separately. Review coverage before comparing results. Missing package classes are not clean scans. Local NVD searches are separate.
 
 To reproduce the page, download the three image-* artifacts into input/image-<editor>/ and run node src/cve-pages.js within three days of the scan.
 
@@ -135,3 +135,4 @@ Run `npm test` with the browser installed. When reporting compatibility, include
 ## License
 
 [MIT](LICENSE) · Vladimir Ischenko
+
