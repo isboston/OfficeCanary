@@ -24,5 +24,7 @@
     "CVE-2023-37769",
     "CVE-2026-137075",
     "CVE-2025-50422"
-  ]
+  ],
+  "buildIdPath": "/opt/collaboraoffice/program/versionrc",
+  "provenanceRun": "https://github.com/isboston/OfficeCanary/actions/runs/51579123537"
 }

@@ -26,7 +26,6 @@ jobs:
             target=$(printf '%s' "$path" | tr '/' '_')
             docker cp "$container:$path" "provenance/$target" 2>/dev/null || true
           done
-          for path in /opt/collaboraoffice/program/versionrc /opt/collaboraoffice/program/bootstraprc; do :; done
       - uses: actions/upload-artifact@v4
         with:
           name: collabora-image-provenance
