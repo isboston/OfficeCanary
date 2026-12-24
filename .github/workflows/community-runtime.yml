@@ -19,8 +19,10 @@ jobs:
           docker pull --platform linux/amd64 "$image"
           id=$(docker create --network none "$image")
           trap 'docker rm "$id" >/dev/null' EXIT
-          docker cp "$id:/var/www/onlyoffice/documentserver/server" ./server
+          mkdir server
+          docker cp "$id:/var/www/onlyoffice/documentserver/server/." - | tar --no-same-owner --no-same-permissions -xf - -C server
           find server -type f -size +40M -print0 | while IFS= read -r -d '' file; do
             sha256sum "$file"
             LC_ALL=C strings -a "$file" | grep -E '^(v(16|18|20|22|24|25|26)\.[0-9]+\.[0-9]+|Node\.js v[0-9]+\.[0-9]+\.[0-9]+|https://nodejs.org/download/release/v[0-9.]+/[^ ]{1,120}|node-v[0-9.]+[^ ]{0,60})$' | sort -u || true
           done
+
