@@ -1,0 +1,8 @@
+{
+  "demo": true,
+  "products": [
+    {"id":"onlyoffice","version":"example-1", "findings":[{"id":"CVE-2099-10001","status":"unknown","note":"Вымышленная запись: применимость не проверена.","sources":["https://www.cve.org/"]}]},
+    {"id":"collabora","version":"example-2", "findings":[{"id":"CVE-2099-10002","status":"affected","note":"Вымышленная запись для демонстрации статуса.","sources":["https://www.cve.org/"]}]},
+    {"id":"eurooffice","version":"example-3", "findings":[]}
+  ]
+}

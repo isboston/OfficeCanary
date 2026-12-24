@@ -12,7 +12,9 @@
     "demo": "node src/cli.js demo",
     "compare": "node src/cli.js compare",
     "validate": "node src/cli.js validate",
-    "guard": "node src/cli.js guard"
+    "guard": "node src/cli.js guard",
+    "cve": "node src/cve.js",
+    "cve:search": "node src/cve-search.js"
   },
   "dependencies": {
     "jszip": "3.10.2",
