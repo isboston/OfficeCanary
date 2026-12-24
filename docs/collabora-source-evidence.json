@@ -26,5 +26,73 @@
     "CVE-2025-50422"
   ],
   "buildIdPath": "/opt/collaboraoffice/program/versionrc",
-  "provenanceRun": "https://github.com/isboston/OfficeCanary/actions/runs/51579123537"
+  "provenanceRun": "https://github.com/isboston/OfficeCanary/actions/runs/51579123537",
+  "archives": {
+    "CVE-2026-154165": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-141596": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-141595": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-137992": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-137326": [
+      "icu4c-78.2-sources.tgz"
+    ],
+    "CVE-2026-136910": [
+      "poco-1.15.4-all.tar.bz2"
+    ],
+    "CVE-2026-136904": [
+      "poco-1.15.4-all.tar.bz2"
+    ],
+    "CVE-2026-113679": [
+      "harfbuzz-14.3.0.tar.xz"
+    ],
+    "CVE-2025-7425": [
+      "libxslt-1.1.45.tar.xz"
+    ],
+    "CVE-2025-71436": [
+      "raptor2-2.0.16.tar.gz"
+    ],
+    "CVE-2026-139881": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-137951": [
+      "expat-2.11.0.tar.xz"
+    ],
+    "CVE-2026-137082": [
+      "libxml2-2.15.4.tar.xz"
+    ],
+    "CVE-2026-137074": [
+      "libxml2-2.15.4.tar.xz"
+    ],
+    "CVE-2026-137073": [
+      "libxml2-2.15.4.tar.xz"
+    ],
+    "CVE-2026-113680": [
+      "harfbuzz-14.3.0.tar.xz"
+    ],
+    "CVE-2025-10911": [
+      "libxslt-1.1.45.tar.xz"
+    ],
+    "CVE-2024-57823": [
+      "raptor2-2.0.16.tar.gz"
+    ],
+    "CVE-2024-57822": [
+      "raptor2-2.0.16.tar.gz"
+    ],
+    "CVE-2023-37769": [
+      "pixman-0.46.4.tar.xz"
+    ],
+    "CVE-2026-137075": [
+      "libxml2-2.15.4.tar.xz"
+    ],
+    "CVE-2025-50422": [
+      "cairo-1.18.4.tar.xz"
+    ]
+  }
 }
