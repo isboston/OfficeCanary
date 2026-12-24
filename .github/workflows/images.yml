@@ -1,0 +1,50 @@
+name: Scan release images
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths: ['src/image-release.js', '.github/workflows/images.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        editor: [onlyoffice, collabora, eurooffice]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Inspect Linux amd64 image without starting it
+        env:
+          EDITOR_ID: ${{ matrix.editor }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          target=$(node src/image-release.js "$EDITOR_ID")
+          echo "$target" | tee result/tag
+          docker pull --platform linux/amd64 "$target"
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$target")
+          echo "$digest" | tee result/digest
+          for attempt in 1 2 3; do
+            if docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/result:/out" aquasec/trivy:0.77.0 image --image-src docker --scanners vuln --timeout 15m --format json --output /out/report.json "$target"; then
+              date -u +%FT%TZ > result/done
+              break
+            fi
+            sleep 10
+          done
+          test -s result/done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-${{ matrix.editor }}
+          path: result/
+          retention-days: 3
