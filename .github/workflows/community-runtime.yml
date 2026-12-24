@@ -1,0 +1,26 @@
+name: Community runtime inventory
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/community-runtime.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version metadata without executing server binaries
+        run: |
+          set -euo pipefail
+          image=$(node -p 'require("./integration/images.json").onlyoffice.candidate')
+          echo "$image"
+          docker pull --platform linux/amd64 "$image"
+          id=$(docker create --network none "$image")
+          trap 'docker rm "$id" >/dev/null' EXIT
+          docker cp "$id:/var/www/onlyoffice/documentserver/server" ./server
+          find server -type f -size +40M -print0 | while IFS= read -r -d '' file; do
+            sha256sum "$file"
+            LC_ALL=C strings -a "$file" | grep -E '^(v(16|18|20|22|24|25|26)\.[0-9]+\.[0-9]+|Node\.js v[0-9]+\.[0-9]+\.[0-9]+|https://nodejs.org/download/release/v[0-9.]+/[^ ]{1,120}|node-v[0-9.]+[^ ]{0,60})$' | sort -u || true
+          done
