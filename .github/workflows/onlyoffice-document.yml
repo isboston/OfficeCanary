@@ -1,0 +1,31 @@
+name: ONLYOFFICE offline document smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/onlyoffice-document.yml']
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify benign ODT to DOCX conversion
+        run: |
+          set -euo pipefail
+          image=$(node -p 'require("./integration/images.json").onlyoffice.candidate')
+          echo "$image"
+          python3 integration/cve-lab-fixture.py sample.odt
+          docker pull --platform linux/amd64 "$image"
+          id=$(docker create --network none --entrypoint /bin/bash "$image" -ec '
+            cd /var/www/onlyoffice/documentserver/server/FileConverter/bin
+            export LD_LIBRARY_PATH="$PWD"
+            timeout 90 ./x2t /tmp/sample.odt /tmp/result.docx
+          ')
+          trap 'docker rm -f "$id" >/dev/null' EXIT
+          docker cp sample.odt "$id:/tmp/sample.odt"
+          docker start -a "$id"
+          docker cp "$id:/tmp/result.docx" result.docx
+          unzip -p result.docx word/document.xml | grep OFFICECANARY_SAFE_MARKER >/dev/null
+          echo "PASS - ODT to DOCX preserved the text marker"
