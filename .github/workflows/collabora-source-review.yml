@@ -14,7 +14,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p source-review/archives source-review/lists
-          git clone --filter=blob:none --no-checkout https://github.com/CollaboraOnline/online.mirror.git source-review/tree
+          git clone --depth 1 --branch cp-26.04.7-1 --filter=blob:none --no-checkout https://github.com/CollaboraOnline/online.mirror.git source-review/tree
           git -C source-review/tree checkout 0e6f187ae43164270f9fc86f90aa9cf11bc66679 -- engine/download.lst engine/Makefile.fetch engine/external
           cp source-review/tree/engine/download.lst source-review/download.lst
           node -e 'let d=require("./docs/collabora-source-evidence.json");console.log([...new Set(Object.values(d.archives).flat())].join("\n"))' > source-review/files.txt
@@ -32,3 +32,4 @@ jobs:
           name: collabora-source-review
           path: source-review/
           retention-days: 90
+
