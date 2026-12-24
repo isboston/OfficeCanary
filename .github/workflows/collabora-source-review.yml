@@ -22,8 +22,10 @@ jobs:
             curl --fail --location --retry 3 "https://gerrit.collaboraoffice.com/src/$file" -o "source-review/archives/$file"
             sha256sum "source-review/archives/$file" >> source-review/archive-sha256.txt
             tar -tf "source-review/archives/$file" > "source-review/lists/$file.txt"
+            mkdir -p source-review/unpacked
+            tar -xf "source-review/archives/$file" -C source-review/unpacked
           done < source-review/files.txt
-          rm -rf source-review/archives source-review/tree/.git
+          rm -rf source-review/archives source-review/unpacked source-review/tree/.git
       - uses: actions/upload-artifact@v4
         if: always()
         with:
