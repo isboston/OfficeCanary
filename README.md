@@ -135,3 +135,7 @@ Run `npm test` with the browser installed. When reporting compatibility, include
 ## License
 
 [MIT](LICENSE) · Vladimir Ischenko
+
+### Package evidence and remediation time
+
+Pages reconciles scanner IDs against Canonical OSV and Debian Security Tracker data. Ubuntu 24.04 requires an exact affected source version from the image package inventory. Debian 13 currently maps OpenSSL from the image SPDX inventory using full Debian revisions. Other ambiguous mappings remain unverified. An affected package does not establish runtime exploitability. The oldest age is measured in completed 24-hour periods between a matching USN or DSA publication and the scan. Missing dates stay unknown. This is not the duration of vendor inaction. Vendor links check CVE mentions in the ONLYOFFICE Docs changelog, CODE branch notes and GitHub advisories, including Euro-Office/security-advisories. Mentions alone do not override package evidence.
