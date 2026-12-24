@@ -49,16 +49,20 @@ jobs:
           cat result/metadata | head -30
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock anchore/syft:v1.58.0 "docker:$target" -o syft-json > result/syft.json
           for attempt in 1 2 3; do
-            if docker run --rm -v "$PWD/result:/data:ro" -v grype-db:/root/.cache/grype anchore/grype:v0.124.0 sbom:/data/syft.json -o json > result/grype.json; then
+            if docker run --rm -v "$PWD/result:/data:ro" -v grype-db:/db -e GRYPE_DB_CACHE_DIR=/db anchore/grype:v0.124.0 sbom:/data/syft.json -o json > result/grype.json; then
               date -u +%FT%TZ > result/grype-done
               break
             fi
             sleep 10
           done
           test -s result/grype-done
+      - name: Compare embedded inventories with the same Grype database
+        shell: bash
+        run: |
+          set -euo pipefail
           for bom in result/bom-*.json; do
             test -f "$bom" || continue
-            if docker run --rm -v "$PWD/result:/data:ro" -v grype-db:/root/.cache/grype anchore/grype:v0.124.0 "sbom:/data/${bom##*/}" -o json > "$bom.tmp"; then
+            if timeout 180 docker run --rm --network none -e GRYPE_DB_AUTO_UPDATE=false -e GRYPE_CHECK_FOR_APP_UPDATE=false -v "$PWD/result:/data:ro" -v grype-db:/db -e GRYPE_DB_CACHE_DIR=/db anchore/grype:v0.124.0 "sbom:/data/${bom##*/}" -o json > "$bom.tmp"; then
               mv "$bom.tmp" "$bom.scan"
             fi
           done
@@ -68,5 +72,3 @@ jobs:
           name: image-${{ matrix.editor }}
           path: result/
           retention-days: 3
-
-
