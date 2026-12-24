@@ -94,5 +94,184 @@
     "CVE-2025-50422": [
       "cairo-1.18.4.tar.xz"
     ]
+  },
+  "archiveRun": "https://github.com/isboston/OfficeCanary/actions/runs/51580949314",
+  "assessments": {
+    "CVE-2026-154165": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-154165"
+    },
+    "CVE-2026-141596": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-141596"
+    },
+    "CVE-2026-141595": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-141595"
+    },
+    "CVE-2026-137992": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137992"
+    },
+    "CVE-2026-137326": {
+      "lib": "icu",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled icu or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/icu/UnpackedTarball_icu.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/icu/UnpackedTarball_icu.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137326"
+    },
+    "CVE-2026-136910": {
+      "lib": "poco",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled poco or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/poco/UnpackedTarball_poco.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/poco/UnpackedTarball_poco.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-136910"
+    },
+    "CVE-2026-136904": {
+      "lib": "poco",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled poco or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/poco/UnpackedTarball_poco.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/poco/UnpackedTarball_poco.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-136904"
+    },
+    "CVE-2026-113679": {
+      "lib": "harfbuzz",
+      "status": "Feature disabled by default",
+      "action": "The archive disables WASM by default. The recipe disables automatic features. Confirm the final build flags before excluding this finding.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/harfbuzz/UnpackedTarball_harfbuzz.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/harfbuzz/ExternalProject_harfbuzz.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-113679"
+    },
+    "CVE-2025-7425": {
+      "lib": "libxslt",
+      "status": "Mitigation review",
+      "action": "Verify the libxml2 mitigation with Collabora before changing libxslt. The scanner match alone is inconclusive.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxslt/UnpackedTarball_libxslt.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxslt/UnpackedTarball_libxslt.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-7425"
+    },
+    "CVE-2025-71436": {
+      "lib": "raptor",
+      "status": "Fix not verified",
+      "action": "Reverse check failed after the two Raptor backports. Ask Collabora to verify an equivalent fix or include the upstream correction.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/redland/UnpackedTarball_raptor.mk",
+      "reference": "https://github.com/dajobe/raptor/commit/361a803a72817ae771db2438277229e6541e1575",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-71436"
+    },
+    "CVE-2026-139881": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-139881"
+    },
+    "CVE-2026-137951": {
+      "lib": "expat",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled expat or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/expat/UnpackedTarball_expat.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137951"
+    },
+    "CVE-2026-137082": {
+      "lib": "libxml2",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled libxml2 or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137082"
+    },
+    "CVE-2026-137074": {
+      "lib": "libxml2",
+      "status": "Impact disputed",
+      "action": "Debian records an upstream dispute. Obtain a vendor assessment before prioritizing.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137074"
+    },
+    "CVE-2026-137073": {
+      "lib": "libxml2",
+      "status": "Impact disputed",
+      "action": "Debian records an upstream dispute. Obtain a vendor assessment before prioritizing.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137073"
+    },
+    "CVE-2026-113680": {
+      "lib": "harfbuzz",
+      "status": "Feature disabled by default",
+      "action": "The archive disables WASM by default. The recipe disables automatic features. Confirm the final build flags before excluding this finding.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/harfbuzz/UnpackedTarball_harfbuzz.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/harfbuzz/ExternalProject_harfbuzz.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-113680"
+    },
+    "CVE-2025-10911": {
+      "lib": "libxslt",
+      "status": "Source fix verified",
+      "action": "Vendor patches applied to the pinned archive. The upstream change passed git apply --reverse --check. Verify the shipped binary before closure.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxslt/UnpackedTarball_libxslt.mk",
+      "reference": "https://gitlab.gnome.org/GNOME/libxslt/-/merge_requests/77",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-10911"
+    },
+    "CVE-2024-57823": {
+      "lib": "raptor",
+      "status": "Source fix verified",
+      "action": "Vendor patches applied to the pinned archive. The upstream change passed git apply --reverse --check. Verify the shipped binary before closure.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/redland/UnpackedTarball_raptor.mk",
+      "reference": "https://github.com/dajobe/raptor/commit/da7a79976bd0314c23cce55d22495e7d29301c44",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-57823"
+    },
+    "CVE-2024-57822": {
+      "lib": "raptor",
+      "status": "Source fix verified",
+      "action": "Vendor patches applied to the pinned archive. The upstream change passed git apply --reverse --check. Verify the shipped binary before closure.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/redland/UnpackedTarball_raptor.mk",
+      "reference": "https://github.com/dajobe/raptor/commit/ece2c79df43091686a538b8231cf387d84bfa60e",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2024-57822"
+    },
+    "CVE-2023-37769": {
+      "lib": "pixman",
+      "status": "Test tool only per Debian",
+      "action": "Check whether the stress test ships. Debian reports no security impact from the test crash.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/cairo/UnpackedTarball_pixman.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/cairo/UnpackedTarball_pixman.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2023-37769"
+    },
+    "CVE-2026-137075": {
+      "lib": "libxml2",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled libxml2 or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/libxml2/UnpackedTarball_libxml2.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2026-137075"
+    },
+    "CVE-2025-50422": {
+      "lib": "cairo",
+      "status": "Vendor confirmation needed",
+      "action": "Request backport evidence for bundled cairo or a vendor image with a corrected library. Rescan the new digest.",
+      "recipe": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/cairo/UnpackedTarball_cairo.mk",
+      "reference": "https://github.com/CollaboraOnline/online.mirror/blob/0e6f187ae43164270f9fc86f90aa9cf11bc66679/engine/external/cairo/UnpackedTarball_cairo.mk",
+      "tracker": "https://security-tracker.debian.org/tracker/CVE-2025-50422"
+    }
   }
 }
