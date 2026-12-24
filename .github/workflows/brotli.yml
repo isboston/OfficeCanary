@@ -1,0 +1,25 @@
+name: Verify ONLYOFFICE Brotli package
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/brotli.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          image=$(node -p 'require("./integration/images.json").onlyoffice.candidate')
+          echo "$image"
+          docker pull --platform linux/amd64 "$image"
+          docker run --rm --network none --read-only --entrypoint /bin/sh "$image" -ec '
+            grep PRETTY_NAME /etc/os-release
+            dpkg-query -s libbrotli1 | grep -E "^(Package|Source|Status|Version|Architecture):"
+            dpkg -L libbrotli1 | grep libbrotlidec
+            dpkg -V libbrotli1 > /dev/stdout
+            v=$(dpkg-query -W -f="\${Version}" libbrotli1)
+            if dpkg --compare-versions "$v" lt 1.1.0-2ubuntu0.1; then echo "Below Ubuntu fix"; else echo "At or above Ubuntu fix"; fi
+          '
