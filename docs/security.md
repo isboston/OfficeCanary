@@ -31,3 +31,17 @@ Run the CVE tests with `node --test test/cve*.test.js`. For the wider save-probe
 Daily reviews track each affected CVE, OS, source package and known fix threshold in the scan history. Tracking starts with the first eligible scan under this feature. The clock uses the earliest matching public Ubuntu Noble source publication or first Debian snapshot of the fixed source descriptor. GitHub commit messages from selected vendor repositories are leads only. Search covers up to 100 recent indexed CVE commits per vendor on default branches and may miss earlier changes, private branches and unlabelled fixes.
 
 A changed image digest must contain the same source package at or above the target in every observed revision. Delivery is bounded by the last affected scan and the first qualifying image observation. Missing packages and scanner silence alone never close a delivery. This tracks package updates independently from the stricter CVE episode history. Dates do not establish registry upload time, runtime exposure or when a particular customer installed an update. Bundled libraries without a distribution threshold are outside these counts.
+
+## Release changes
+
+[Compare public images](https://isboston.github.io/OfficeCanary/#changes) for Linux amd64. The scheduled matrix selects the latest numbered release and the highest lower stable version of the same numeric depth among the first 100 results. GitHub releases must have been published by the current release date. Collabora uses Docker Hub tags. This is a version baseline, not a reconstruction of deployment order.
+
+Each job scans both tags with the same local Trivy and Grype databases. Database refresh is disabled on the second scan. Jobs for different vendors have independent caches. The artifact contains the current files and a previous/ directory. Use the full artifact when replaying. Only the current image contributes to daily history.
+
+- New IDs appear in the current merged Trivy, Grype and embedded inventory findings only. Inventory coverage changes can alter this set.
+- Fixed requires complete mapping of the prior finding and a verified update of every affected source package in the same distribution. Missing packages, ambiguous versions and unresolved current findings cannot establish a fix.
+- Open counts distinct CVEs with at least one distribution-confirmed affected package. New and open can overlap. Check individual package evidence before scheduling updates.
+- Support windows cover detected Ubuntu 24.04 and OpenSSL 3.0 and 3.5. Review the linked upstream schedules when extending the rules. Distribution backports can continue after upstream support ends.
+- The image user and health check are defaults. Check deployment overrides and entrypoint privilege changes separately. Neither check establishes exploitability.
+
+Publication requires three complete comparisons, Docker metadata and a byte-identical offline replay. Check the scan timestamp and Actions status if a refresh fails.
