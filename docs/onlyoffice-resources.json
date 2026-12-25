@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-25",
+  "digest": "onlyoffice/documentserver@sha256:ca17889f10b11141cc6441836aebdd2835cf3e1b49681b2fd6e155c94b7850b3",
+  "rows": [
+    {
+      "format": "DOCX",
+      "phase": "Open",
+      "elapsed": 4203,
+      "cpuMs": 5570.493,
+      "memoryBytes": 693846016,
+      "readBytes": 0,
+      "writeBytes": 4825088
+    },
+    {
+      "format": "DOCX",
+      "phase": "Save",
+      "elapsed": 10297,
+      "cpuMs": 15358.604,
+      "memoryBytes": 714268672,
+      "readBytes": 0,
+      "writeBytes": 3981312
+    },
+    {
+      "format": "XLSX",
+      "phase": "Open",
+      "elapsed": 5412,
+      "cpuMs": 7997.062,
+      "memoryBytes": 701648896,
+      "readBytes": 0,
+      "writeBytes": 15048704
+    },
+    {
+      "format": "XLSX",
+      "phase": "Save",
+      "elapsed": 9296,
+      "cpuMs": 12193.09,
+      "memoryBytes": 681246720,
+      "readBytes": 0,
+      "writeBytes": 3760128
+    },
+    {
+      "format": "PPTX",
+      "phase": "Open",
+      "elapsed": 4616,
+      "cpuMs": 6801.389,
+      "memoryBytes": 682024960,
+      "readBytes": 0,
+      "writeBytes": 36864
+    },
+    {
+      "format": "PPTX",
+      "phase": "Save",
+      "elapsed": 10621,
+      "cpuMs": 14311.670999999998,
+      "memoryBytes": 701411328,
+      "readBytes": 0,
+      "writeBytes": 28672
+    },
+    {
+      "format": "ODT to DOCX",
+      "phase": "Convert",
+      "elapsed": 35,
+      "cpuMs": 35.428,
+      "memoryBytes": 2949120,
+      "readBytes": 0,
+      "writeBytes": 0
+    }
+  ]
+}
