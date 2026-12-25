@@ -25,3 +25,9 @@ Replay rejects a missing source or a hash mismatch and avoids fetching replaceme
 The reconciliation snapshot enables replay of source inputs. It does not include the scanners' vulnerability databases, so rerunning Trivy or Grype later can produce different results even on the same image. The saved scanner outputs are the evidence of what was actually observed. Scanner image tags are recorded with their resolved digests, while the target image digest identifies the scanned release. Independently verify the image and sources if the threat model requires supply-chain attestation.
 
 Run the CVE tests with `node --test test/cve*.test.js`. For the wider save-probe suite, install project dependencies and the browser as described in the main README.
+
+## Fix delivery
+
+Daily reviews track each affected CVE, OS, source package and known fix threshold in the scan history. Tracking starts with the first eligible scan under this feature. The clock uses the earliest matching public Ubuntu Noble source publication or first Debian snapshot of the fixed source descriptor. GitHub commit messages from selected vendor repositories are leads only. Search covers up to 100 recent indexed CVE commits per vendor on default branches and may miss earlier changes, private branches and unlabelled fixes.
+
+A changed image digest must contain the same source package at or above the target in every observed revision. Delivery is bounded by the last affected scan and the first qualifying image observation. Missing packages and scanner silence alone never close a delivery. This tracks package updates independently from the stricter CVE episode history. Dates do not establish registry upload time, runtime exposure or when a particular customer installed an update. Bundled libraries without a distribution threshold are outside these counts.
