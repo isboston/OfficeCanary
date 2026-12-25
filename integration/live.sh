@@ -80,10 +80,15 @@ export READER_PASSWORD=$(openssl rand -hex 18)
 echo "::add-mask::$READER_PASSWORD"
 docker exec -u www-data -e OC_PASS="$READER_PASSWORD" cloud php occ user:add --password-from-env reader
 failed=0
+if [[ $1 == onlyoffice && ${OC_PROFILE:-} == 1 ]]; then
+  pid=$(docker inspect -f '{{.State.Pid}}' office)
+  export OC_PROFILE_DIR="/sys/fs/cgroup$(cut -d: -f3 /proc/$pid/cgroup)"
+fi
 for format in pptx xlsx docx; do
   echo "Testing $format"
   OC_SAVE_SECONDS=30 OC_FORMAT=$format node src/cli.js check || failed=1
 done
+unset OC_PROFILE_DIR
 node integration/recovery.js || failed=1
 node integration/assert-dav.js
 exit "$failed"

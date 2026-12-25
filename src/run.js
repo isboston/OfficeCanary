@@ -75,7 +75,10 @@ export async function run(cfg, mode = 'live', onOpened) {
   const file = storage(cfg, name)
   const result = { schema: 1, format:cfg.format, scenario: 'nextcloud-' + cfg.format + '-save-v1', mode, target: cfg.target,
     release: cfg.release, editor: cfg.editor, at: new Date().toISOString(), steps: [], ok: false }
+  const profile = process.env.OC_PROFILE_DIR && cfg.target==='acceptance' && cfg.editor==='onlyoffice'
+    ? (await import('../integration/resources.js')).profile : null
   async function step(id, action) {
+    const measure=profile && ['open','edit_close','verify'].includes(id) ? profile(cfg.format,id) : null
     const row = { id, ok: false }
     result.steps.push(row)
     const start = performance.now()
@@ -89,7 +92,9 @@ export async function run(cfg, mode = 'live', onOpened) {
             ? 'Verification deadline reached during WebDAV GET' : 'WebDAV GET timed out')
         : reason(error)
       throw error
-    } finally { row.ms = Math.round(performance.now() - start) }
+    } finally { row.ms = Math.round(performance.now() - start)
+      if(measure && row.ok) measure(row.ms)
+    }
   }
 
   let browser, original, counts

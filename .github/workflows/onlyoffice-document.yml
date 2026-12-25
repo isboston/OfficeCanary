@@ -21,7 +21,13 @@ jobs:
           id=$(docker create --network none --entrypoint /bin/bash "$image" -ec '
             cd /var/www/onlyoffice/documentserver/server/FileConverter/bin
             export LD_LIBRARY_PATH="$PWD"
+            snapshot() {
+              echo "RESOURCE $(date +%s%3N) $(grep ^usage_usec /sys/fs/cgroup/cpu.stat) $(cat /sys/fs/cgroup/memory.current)"
+              cat /sys/fs/cgroup/io.stat
+            }
+            snapshot
             timeout 90 ./x2t /tmp/sample.odt /tmp/result.docx
+            snapshot
           ')
           trap 'docker rm -f "$id" >/dev/null' EXIT
           docker cp sample.odt "$id:/tmp/sample.odt"
